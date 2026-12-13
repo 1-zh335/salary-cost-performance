@@ -369,6 +369,8 @@ E6  = '正式工 '!I16                  恩格尔系数的分母 = 实发薪资
 
 ## 10. 补测与优化（2026-12-14 凌晨）
 
+> 工资核算表-v8.0.xlsx 从 Release 下载：<https://github.com/1-zh335/salary-cost-performance/releases/tag/v8.0>
+
 ### 10.1 网页版离线能力：从「推断」升级为「实测」
 
 之前只凭 `sw.js` 源码推断它不能离线，这一轮用 Chrome 无头 + CDP 真跑了一遍（脚本 `_src/offline-probe.mjs`）：

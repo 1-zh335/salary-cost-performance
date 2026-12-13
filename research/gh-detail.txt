@@ -1,0 +1,7 @@
+CorentinTh/it-tools | ★41492 | Vue |  | 2026-12-10 | 13874KB | Collection of handy online tools for developers, with great UX. 
+biuuu/job-score | ★60 | Vue | none | 2021-07-15 | 35KB | 工作性价比计算器
+li5bo5/WinKit | ★129 | Rust |  | 2026-12-10 | 1783KB | 是一款专为 Windows 11 设计的、极致轻量且美观的效率工具箱。它将 TodoList (待办工具) 与 Clipboard (高级剪切板)深度整合，采用毛玻璃视觉体系。
+bm-qihengzhi/BmScriptsBox | ★80 | Python |  | 2026-12-12 | 56365KB | 不忙盒子（BmScriptsBox）：Windows 上的效率工具箱。以脚本驱动，一份 TOML 声明，把已有脚本变成能一键安装、 带图形界面、可定时运行的桌面工具。上百个工具全部免费，本地运行，源码公开可自行编译核对
+SkywalkerDarren/toolbox | ★3 | Java |  | 2017-12-05 | 83346KB | 万能工具箱，计算器，编码解码，截图
+wu2754522801/job-value-calculator | ★3 | TypeScript | none | 2025-12-23 | 1553KB | 工作性价比计算器（工作价值计算器） 这是一个用于计算工作性价比的网页应用，帮助用户评估当前工作是否值得。 功能特征 计算工作性价比，根据多种因素综合评估工作价值 考虑因素包括：薪资、工作时间、通勤时间、工作环境、同事环境等 直观的用户界面，易于使用 实时计算结果，无需刷新页面
+ialley-workshop-open-collection/worth-calculator | ★0 | TypeScript |  | 2025-12-31 | 7895KB | 一个帮你计算当前工作"值不值得"的在线工具

@@ -1,0 +1,129 @@
+CLASS Lcn/woobx/databinding/model/JobInfo; super=Ljava/lang/Object;
+  FIELD commute I
+  FIELD cost I
+  FIELD eduIndex I
+  FIELD income I
+  FIELD workDays I
+  FIELD workEnvIndex I
+  FIELD workHours F
+  METHOD <init>()V insns=16
+  METHOD getCommute()I insns=2
+  METHOD getCost()I insns=2
+  METHOD getEduIndex()I insns=2
+  METHOD getIncome()I insns=2
+  METHOD getWorkDays()I insns=2
+  METHOD getWorkEnvIndex()I insns=2
+  METHOD getWorkHours()F insns=2
+  METHOD setCommute(I)V insns=2
+  METHOD setCost(I)V insns=2
+  METHOD setEduIndex(I)V insns=2
+  METHOD setIncome(I)V insns=2
+  METHOD setWorkDays(I)V insns=2
+  METHOD setWorkEnvIndex(I)V insns=2
+  METHOD setWorkHours(F)V insns=2
+CLASS Lo00O0Oo/OooO00o; super=Ljava/lang/Object;
+  METHOD OooO(Ljava/lang/Comparable; Ljava/lang/Comparable;)I insns=12
+  METHOD OooO00o(Ljava/lang/String;)Ljava/lang/String; insns=36
+  METHOD OooO0O0(Landroid/content/Context;)Lo00O0O0o/OooO0OO; insns=29
+  METHOD OooO0OO(Landroid/content/Context; Ljava/lang/String;)V insns=72
+  METHOD OooO0Oo(Landroid/content/Context; Ljava/lang/String; Ljava/lang/String;)V insns=38
+  METHOD OooO0o(I I I [B [B)Z insns=17
+  METHOD OooO0o0(Landroid/content/Context; Lo00O0O0o/OooO0OO;)V insns=15
+  METHOD OooO0oO(Lcn/woobx/databinding/model/JobInfo;)D insns=79
+  ---- CODE ----
+  invoke-static/range v17, Lcn/woobx/databinding/model/JobInfoKt;->getEdu(Lcn/woobx/databinding/model/JobInfo;)Lcn/woobx/databinding/model/Education;
+  move-result-object v0
+  invoke-virtual v0, Lcn/woobx/databinding/model/Education;->getValue()D
+  move-result-wide v0
+  invoke-virtual/range v17, Lcn/woobx/databinding/model/JobInfo;->getWorkHours()F
+  move-result v2
+  invoke-virtual/range v17, Lcn/woobx/databinding/model/JobInfo;->getCommute()I
+  move-result v3
+  float-to-double v4, v2
+  int-to-double v2, v3
+  const-wide/high16 v6, 16462 # [60.0]
+  div-double/2addr v2, v6
+  const-wide/high16 v6, 16352 # [0.5]
+  mul-double/2addr v2, v6
+  add-double/2addr v2, v4
+  const/16 v4, 10
+  int-to-double v5, v4
+  sub-double/2addr v2, v5
+  neg-double v2, v2
+  const-wide v7, 4605200834963974390 # [0.78]
+  mul-double/2addr v2, v7
+  const-wide/16 v7, 0 # [0.0]
+  cmpg-double v9, v2, v7
+  const-wide v10, 4603579539098121011 # [0.6]
+  if-gez   v9, +3
+  mul-double/2addr v2, v10
+  invoke-virtual/range v17, Lcn/woobx/databinding/model/JobInfo;->getWorkDays()I
+  move-result v9
+  invoke-virtual/range v17, Lcn/woobx/databinding/model/JobInfo;->getWorkHours()F
+  move-result v12
+  rsub-int/lit8 v9, v9, 31
+  int-to-double v13, v9
+  const-wide v15, 4594932627813569659 # [0.16]
+  mul-double/2addr v13, v15
+  sub-double/2addr v13, v10
+  int-to-float v4, v4
+  div-float/2addr v4, v12
+  float-to-double v9, v4
+  mul-double/2addr v13, v9
+  invoke-virtual/range v17, Lcn/woobx/databinding/model/JobInfo;->getIncome()I
+  move-result v4
+  invoke-virtual/range v17, Lcn/woobx/databinding/model/JobInfo;->getCost()I
+  move-result v9
+  invoke-virtual/range v17, Lcn/woobx/databinding/model/JobInfo;->getWorkDays()I
+  move-result v10
+  invoke-virtual/range v17, Lcn/woobx/databinding/model/JobInfo;->getWorkHours()F
+  move-result v11
+  sub-int/2addr v4, v9
+  int-to-float v4, v4
+  int-to-float v9, v10
+  mul-float/2addr v9, v11
+  div-float/2addr v4, v9
+  float-to-double v9, v4
+  const-wide v11, 4595473059768854118 # [0.175]
+  mul-double/2addr v9, v11
+  mul-double/2addr v9, v0
+  cmpg-double v0, v9, v7
+  if-gtz   v0, +3
+  goto     +6
+  const/4  v0, 1
+  int-to-double v0, v0
+  add-double/2addr v0, v13
+  add-double/2addr v0, v2
+  add-double/2addr v9, v0
+  invoke-static/range v17, Lcn/woobx/databinding/model/JobInfoKt;->getEnv(Lcn/woobx/databinding/model/JobInfo;)Lcn/woobx/databinding/model/WorkEnvironment;
+  move-result-object v0
+  invoke-virtual v0, Lcn/woobx/databinding/model/WorkEnvironment;->getValue()D
+  move-result-wide v0
+  mul-double/2addr v0, v9
+  mul-double/2addr v0, v5
+  new-instance v2, Ljava/math/BigDecimal;
+  invoke-direct v2, v0, v1, Ljava/math/BigDecimal;-><init>(D)V
+  const/4  v0, 2
+  sget-object v1, Ljava/math/RoundingMode;->HALF_UP Ljava/math/RoundingMode;
+  invoke-virtual v2, v0, v1, Ljava/math/BigDecimal;->setScale(I Ljava/math/RoundingMode;)Ljava/math/BigDecimal;
+  move-result-object v0
+  invoke-virtual v0, Ljava/math/BigDecimal;->doubleValue()D
+  move-result-wide v0
+  return-wide v0
+  ---- END ----
+  METHOD OooO0oo(J J J)V insns=25
+  METHOD OooOO0(Landroidx/fragment/app/o0000Ooo; Ljava/lang/String; Ljava/lang/String; Landroid/graphics/Bitmap;)V insns=122
+  METHOD OooOO0O(LOooOo00/o0Oo0oo; Ljava/lang/Integer; Ljava/util/List;)Ljava/lang/String; insns=40
+  METHOD OooOO0o(Ljava/lang/String;)Landroid/graphics/BitmapFactory$Options; insns=19
+  METHOD OooOOO(I Z)I insns=19
+  METHOD OooOOO0(Ljava/lang/String;)I insns=23
+  METHOD OooOOOo(I)I insns=42
+  METHOD OooOOo(Ljava/util/ArrayList; Ljava/util/ArrayList;)Ljava/util/ArrayList; insns=60
+  METHOD OooOOo0([I [I)Lcom/One/WoodenLetter/program/dailyutils/game2048/o0ooOOo; insns=291
+  METHOD OooOOoo(Ljava/security/cert/X509Certificate;)Ljava/lang/String; insns=36
+  METHOD OooOo(Landroid/content/Context; Lo00ooooO/o0O000o0; LOooOoO/o00oO0o;)V insns=95
+  METHOD OooOo00(Lcom/One/WoodenLetter/app/widget/bookkeeping/OooOo; I F Lcom/One/WoodenLetter/app/widget/bookkeeping/OooO;)Landroid/graphics/Bitmap; insns=123
+  METHOD OooOo0o(I Ljava/lang/String; Ljava/lang/String;)Lcom/One/WoodenLetter/program/dailyutils/game2048/o0ooOOo; insns=4
+  METHOD OooOOOO(Landroid/view/View;)F insns=10
+  METHOD OooOo0(Landroid/view/View; F)V insns=8
+  METHOD OooOo0O(Landroid/view/View; I)V insns=23

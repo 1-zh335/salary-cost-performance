@@ -1,0 +1,16 @@
+# 系统与编辑器
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/
+
+# 依赖与构建
+node_modules/
+dist/
+
+# 敏感/大体积素材（薪资原文件、安装包）
+*.xlsb
+*.xlsx
+*.apk
+_src/

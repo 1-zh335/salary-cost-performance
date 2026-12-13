@@ -1,0 +1,930 @@
+==== Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO; -> onClick(Landroid/view/View;)V ====
+iget     v0, v9, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;->Oooo0o I
+const-string v1, 'jobInfo'
+const-string v2, 'binding'
+const/4  v3, 0
+iget-object v4, v9, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;->Oooo0oO Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;
+packed-switch v0, +111 (0x221)
+invoke-virtual v4, Landroidx/fragment/app/Fragment;->requireActivity()Landroidx/fragment/app/o0000Ooo;
+move-result-object v10
+invoke-virtual v10, Landroid/app/Activity;->finish()V
+return-void 
+invoke-virtual v4, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->OooO()V
+return-void 
+invoke-virtual v4, Landroidx/fragment/app/Fragment;->requireActivity()Landroidx/fragment/app/o0000Ooo;
+move-result-object v10
+const-string v0, 'requireActivity(...)'
+invoke-static v10, v0, Lkotlin/jvm/internal/Oooo0;->OooO0o(Ljava/lang/Object; Ljava/lang/String;)V
+iget-object v0, v4, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0oO Lcn/woobx/databinding/model/JobInfo;
+if-eqz   v0, +1c
+new-instance v1, Landroid/os/Bundle;
+invoke-direct v1, Landroid/os/Bundle;-><init>()V
+const-string v2, 'JOB_INFO'
+invoke-static v0, Lo0O0oOo/OooOo00;->Oooo0(Ljava/lang/Object;)Ljava/lang/String;
+move-result-object v0
+invoke-virtual v1, v2, v0, Landroid/os/BaseBundle;->putString(Ljava/lang/String; Ljava/lang/String;)V
+sget     v0, Lcom/One/WoodenLetter/ui/ContainerActivity;->Oooo0o I
+const/16 v0, 42
+invoke-static v10, v0, v1, Lcom/bumptech/glide/OooO0o;->OooOooO(Landroid/content/Context; I Landroid/os/Bundle;)Landroid/content/Intent;
+move-result-object v10
+invoke-virtual v4, v10, Landroidx/fragment/app/Fragment;->startActivity(Landroid/content/Intent;)V
+return-void 
+invoke-static v1, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v3
+iget-object v0, v4, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0oO Lcn/woobx/databinding/model/JobInfo;
+if-eqz   v0, +50
+iget-object v5, v4, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v5, +48
+iget-object v5, v5, Lo0000OOO/o000Oo0;->ooOO Landroid/widget/LinearLayout;
+const-string v6, 'envStatusLayout'
+invoke-static v5, v6, Lkotlin/jvm/internal/Oooo0;->OooO0o(Ljava/lang/Object; Ljava/lang/String;)V
+const/4  v6, 0
+move     v7, v6
+invoke-virtual v5, Landroid/view/ViewGroup;->getChildCount()I
+move-result v8
+if-ge    v7, v8, +21
+add-int/lit8 v8, v7, 1
+invoke-virtual v5, v7, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+move-result-object v7
+if-eqz   v7, +13
+if-ltz   v6, +d
+invoke-static v10, v7, Lkotlin/jvm/internal/Oooo0;->OooO0O0(Ljava/lang/Object; Ljava/lang/Object;)Z
+move-result v7
+if-eqz   v7, +3
+goto     +10
+add-int/lit8 v6, v6, 1
+move     v7, v8
+goto     -1a
+invoke-static Lkotlin/collections/Oooo000;->OoooO0O()V
+throw    v3
+new-instance v10, Ljava/lang/IndexOutOfBoundsException;
+invoke-direct v10, Ljava/lang/IndexOutOfBoundsException;-><init>()V
+throw    v10
+const/4  v6, -1
+invoke-virtual v0, v6, Lcn/woobx/databinding/model/JobInfo;->setWorkEnvIndex(I)V
+iget-object v10, v4, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v10, +e
+iget-object v0, v4, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0oO Lcn/woobx/databinding/model/JobInfo;
+if-eqz   v0, +6
+invoke-virtual v10, v0, Lo0000OOO/o000Oo0;->OooOOo(Lcn/woobx/databinding/model/JobInfo;)V
+return-void 
+invoke-static v1, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v3
+invoke-static v2, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v3
+invoke-static v2, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v3
+invoke-static v1, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v3
+invoke-virtual v4, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->OooO()V
+return-void 
+iget-object v10, v4, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v10, +19
+iget-object v10, v10, Lo0000OOO/o000Oo0;->OoooooO Landroidx/appcompat/widget/AppCompatEditText;
+invoke-virtual v10, Landroidx/appcompat/widget/AppCompatEditText;->getText()Landroid/text/Editable;
+move-result-object v10
+invoke-static v10, Lkotlin/jvm/internal/Oooo0;->OooO0Oo(Ljava/lang/Object;)V
+invoke-virtual v10, Ljava/lang/Object;->toString()Ljava/lang/String;
+move-result-object v10
+invoke-static v10, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+move-result v10
+add-int/lit8 v10, v10, -100
+invoke-virtual v4, v10, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->OooOO0(I)V
+return-void 
+invoke-static v2, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v3
+iget-object v10, v4, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v10, +19
+iget-object v10, v10, Lo0000OOO/o000Oo0;->OoooooO Landroidx/appcompat/widget/AppCompatEditText;
+invoke-virtual v10, Landroidx/appcompat/widget/AppCompatEditText;->getText()Landroid/text/Editable;
+move-result-object v10
+invoke-static v10, Lkotlin/jvm/internal/Oooo0;->OooO0Oo(Ljava/lang/Object;)V
+invoke-virtual v10, Ljava/lang/Object;->toString()Ljava/lang/String;
+move-result-object v10
+invoke-static v10, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+move-result v10
+add-int/lit8 v10, v10, 100
+invoke-virtual v4, v10, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->OooOO0(I)V
+return-void 
+invoke-static v2, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v3
+iget-object v10, v4, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v10, +19
+iget-object v10, v10, Lo0000OOO/o000Oo0;->o00Ooo Landroidx/appcompat/widget/AppCompatEditText;
+invoke-virtual v10, Landroidx/appcompat/widget/AppCompatEditText;->getText()Landroid/text/Editable;
+move-result-object v10
+invoke-static v10, Lkotlin/jvm/internal/Oooo0;->OooO0Oo(Ljava/lang/Object;)V
+invoke-virtual v10, Ljava/lang/Object;->toString()Ljava/lang/String;
+move-result-object v10
+invoke-static v10, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+move-result v10
+add-int/lit8 v10, v10, -100
+invoke-virtual v4, v10, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->OooOO0O(I)V
+return-void 
+invoke-static v2, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v3
+iget-object v10, v4, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v10, +19
+iget-object v10, v10, Lo0000OOO/o000Oo0;->o00Ooo Landroidx/appcompat/widget/AppCompatEditText;
+invoke-virtual v10, Landroidx/appcompat/widget/AppCompatEditText;->getText()Landroid/text/Editable;
+move-result-object v10
+invoke-static v10, Lkotlin/jvm/internal/Oooo0;->OooO0Oo(Ljava/lang/Object;)V
+invoke-virtual v10, Ljava/lang/Object;->toString()Ljava/lang/String;
+move-result-object v10
+invoke-static v10, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+move-result v10
+add-int/lit8 v10, v10, 100
+invoke-virtual v4, v10, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->OooOO0O(I)V
+return-void 
+invoke-static v2, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v3
+nop      
+packed-switch-payload 0 1 2 3 4 5 6 7
+
+==== Lcom/One/WoodenLetter/program/calculator/jobscore/OooO; -> OooO00o(Lo00o0OOo/o0000O;)V ====
+iget     v0, v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO;->OooO00o I
+packed-switch v0, +c (0x17)
+check-cast v2, Lcom/google/android/material/slider/Slider;
+return-void 
+check-cast v2, Lcom/google/android/material/slider/Slider;
+return-void 
+check-cast v2, Lcom/google/android/material/slider/Slider;
+return-void 
+packed-switch-payload 0 1
+
+==== Lcom/One/WoodenLetter/program/calculator/jobscore/OooO; -> OooO0O0(Lo00o0OOo/o0000O;)V ====
+iget     v0, v11, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO;->OooO00o I
+const-string v1, 'binding'
+const-string v2, 'jobInfo'
+const-string v3, '.'
+const-string v4, '\\.?0*$'
+const/4  v5, 0
+const-string v6, '%.10f'
+iget-object v7, v11, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO;->OooO0O0 Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;
+const/4  v8, 0
+const/4  v9, 1
+packed-switch v0, +dd (0x1b9)
+check-cast v12, Lcom/google/android/material/slider/Slider;
+iget-object v0, v7, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v0, +42
+iget-object v0, v0, Lo0000OOO/o000Oo0;->OooooOO Landroid/widget/TextView;
+invoke-virtual v12, Lcom/google/android/material/slider/Slider;->getValue()F
+move-result v1
+invoke-static v1, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+move-result-object v1
+new-array v10, v9, [Ljava/lang/Object;
+aput-object v1, v10, v5
+invoke-static v10, v9, Ljava/util/Arrays;->copyOf([Ljava/lang/Object; I)[Ljava/lang/Object;
+move-result-object v1
+invoke-static v6, v1, Ljava/lang/String;->format(Ljava/lang/String; [Ljava/lang/Object;)Ljava/lang/String;
+move-result-object v1
+new-instance v5, Lo0O0o0o/Oooo000;
+invoke-direct v5, v4, Lo0O0o0o/Oooo000;-><init>(Ljava/lang/String;)V
+invoke-virtual v5, v1, Lo0O0o0o/Oooo000;->OooO0oo(Ljava/lang/String;)Ljava/lang/String;
+move-result-object v1
+invoke-static v1, v3, Lo0O0o0o/o0OOO0o;->Oooo0(Ljava/lang/String; Ljava/lang/String;)Z
+move-result v3
+if-eqz   v3, +6
+invoke-static v1, Lo0O0o0o/o000oOoO;->OoooO(Ljava/lang/String;)Ljava/lang/String;
+move-result-object v1
+invoke-virtual v0, v1, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+iget-object v0, v7, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0oO Lcn/woobx/databinding/model/JobInfo;
+if-eqz   v0, +e
+invoke-virtual v12, Lcom/google/android/material/slider/Slider;->getValue()F
+move-result v12
+invoke-static v12, Lo00ooOoo/o00OOO0O;->OooOooo(F)I
+move-result v12
+invoke-virtual v0, v12, Lcn/woobx/databinding/model/JobInfo;->setCommute(I)V
+return-void 
+invoke-static v2, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v8
+invoke-static v1, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v8
+check-cast v12, Lcom/google/android/material/slider/Slider;
+iget-object v0, v7, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v0, +42
+iget-object v0, v0, Lo0000OOO/o000Oo0;->oo000o Landroid/widget/TextView;
+invoke-virtual v12, Lcom/google/android/material/slider/Slider;->getValue()F
+move-result v1
+invoke-static v1, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+move-result-object v1
+new-array v10, v9, [Ljava/lang/Object;
+aput-object v1, v10, v5
+invoke-static v10, v9, Ljava/util/Arrays;->copyOf([Ljava/lang/Object; I)[Ljava/lang/Object;
+move-result-object v1
+invoke-static v6, v1, Ljava/lang/String;->format(Ljava/lang/String; [Ljava/lang/Object;)Ljava/lang/String;
+move-result-object v1
+new-instance v5, Lo0O0o0o/Oooo000;
+invoke-direct v5, v4, Lo0O0o0o/Oooo000;-><init>(Ljava/lang/String;)V
+invoke-virtual v5, v1, Lo0O0o0o/Oooo000;->OooO0oo(Ljava/lang/String;)Ljava/lang/String;
+move-result-object v1
+invoke-static v1, v3, Lo0O0o0o/o0OOO0o;->Oooo0(Ljava/lang/String; Ljava/lang/String;)Z
+move-result v3
+if-eqz   v3, +6
+invoke-static v1, Lo0O0o0o/o000oOoO;->OoooO(Ljava/lang/String;)Ljava/lang/String;
+move-result-object v1
+invoke-virtual v0, v1, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+iget-object v0, v7, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0oO Lcn/woobx/databinding/model/JobInfo;
+if-eqz   v0, +e
+invoke-virtual v12, Lcom/google/android/material/slider/Slider;->getValue()F
+move-result v12
+invoke-static v12, Lo00ooOoo/o00OOO0O;->OooOooo(F)I
+move-result v12
+invoke-virtual v0, v12, Lcn/woobx/databinding/model/JobInfo;->setWorkDays(I)V
+return-void 
+invoke-static v2, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v8
+invoke-static v1, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v8
+check-cast v12, Lcom/google/android/material/slider/Slider;
+iget-object v0, v7, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v0, +3e
+iget-object v0, v0, Lo0000OOO/o000Oo0;->o0ooOO0 Landroid/widget/TextView;
+invoke-virtual v12, Lcom/google/android/material/slider/Slider;->getValue()F
+move-result v1
+invoke-static v1, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+move-result-object v1
+new-array v10, v9, [Ljava/lang/Object;
+aput-object v1, v10, v5
+invoke-static v10, v9, Ljava/util/Arrays;->copyOf([Ljava/lang/Object; I)[Ljava/lang/Object;
+move-result-object v1
+invoke-static v6, v1, Ljava/lang/String;->format(Ljava/lang/String; [Ljava/lang/Object;)Ljava/lang/String;
+move-result-object v1
+new-instance v5, Lo0O0o0o/Oooo000;
+invoke-direct v5, v4, Lo0O0o0o/Oooo000;-><init>(Ljava/lang/String;)V
+invoke-virtual v5, v1, Lo0O0o0o/Oooo000;->OooO0oo(Ljava/lang/String;)Ljava/lang/String;
+move-result-object v1
+invoke-static v1, v3, Lo0O0o0o/o0OOO0o;->Oooo0(Ljava/lang/String; Ljava/lang/String;)Z
+move-result v3
+if-eqz   v3, +6
+invoke-static v1, Lo0O0o0o/o000oOoO;->OoooO(Ljava/lang/String;)Ljava/lang/String;
+move-result-object v1
+invoke-virtual v0, v1, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+iget-object v0, v7, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0oO Lcn/woobx/databinding/model/JobInfo;
+if-eqz   v0, +a
+invoke-virtual v12, Lcom/google/android/material/slider/Slider;->getValue()F
+move-result v12
+invoke-virtual v0, v12, Lcn/woobx/databinding/model/JobInfo;->setWorkHours(F)V
+return-void 
+invoke-static v2, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v8
+invoke-static v1, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v8
+packed-switch-payload 0 1
+
+==== Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0; -> onViewCreated(Landroid/view/View; Landroid/os/Bundle;)V ====
+const-string v7, 'view'
+invoke-static v6, v7, Lkotlin/jvm/internal/Oooo0;->OooO0oO(Ljava/lang/Object; Ljava/lang/String;)V
+invoke-virtual v5, Landroidx/fragment/app/Fragment;->requireActivity()Landroidx/fragment/app/o0000Ooo;
+move-result-object v6
+invoke-virtual v6, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+move-result-object v6
+const-string v7, 'getWindow(...)'
+invoke-static v6, v7, Lkotlin/jvm/internal/Oooo0;->OooO0o(Ljava/lang/Object; Ljava/lang/String;)V
+const/4  v7, 1
+invoke-static v6, v7, Lcom/One/WoodenLetter/util/OooOO0;->OooO(Landroid/view/Window; Z)V
+iget-object v6, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+const/4  v7, 0
+const-string v0, 'binding'
+if-eqz   v6, +16a
+iget-object v6, v6, Lo0000OOO/o000Oo0;->o00Oo0 Landroid/widget/FrameLayout;
+new-instance v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;
+const/4  v2, 0
+invoke-direct v1, v5, v2, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;-><init>(Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0; I)V
+invoke-virtual v6, v1, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+iget-object v6, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v6, +157
+iget-object v6, v6, Lo0000OOO/o000Oo0;->o00O0O Landroid/widget/FrameLayout;
+new-instance v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;
+const/4  v2, 1
+invoke-direct v1, v5, v2, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;-><init>(Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0; I)V
+invoke-virtual v6, v1, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+iget-object v6, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v6, +144
+iget-object v6, v6, Lo0000OOO/o000Oo0;->Oooooo Landroid/widget/FrameLayout;
+new-instance v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;
+const/4  v2, 2
+invoke-direct v1, v5, v2, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;-><init>(Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0; I)V
+invoke-virtual v6, v1, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+iget-object v6, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v6, +131
+iget-object v6, v6, Lo0000OOO/o000Oo0;->Oooooo0 Landroid/widget/FrameLayout;
+new-instance v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;
+const/4  v2, 3
+invoke-direct v1, v5, v2, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;-><init>(Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0; I)V
+invoke-virtual v6, v1, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+iget-object v6, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v6, +11e
+iget-object v6, v6, Lo0000OOO/o000Oo0;->o00oO0O Lcom/google/android/material/slider/Slider;
+new-instance v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO;
+const/4  v2, 0
+invoke-direct v1, v5, v2, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO;-><init>(Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0; I)V
+invoke-virtual v6, v1, Lo00o0OOo/o0000O;->OooO0O0(Lo00o0OOo/o0000oo;)V
+iget-object v6, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v6, +10b
+iget-object v6, v6, Lo0000OOO/o000Oo0;->o00ooo Lcom/google/android/material/slider/Slider;
+new-instance v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO;
+const/4  v2, 1
+invoke-direct v1, v5, v2, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO;-><init>(Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0; I)V
+invoke-virtual v6, v1, Lo00o0OOo/o0000O;->OooO0O0(Lo00o0OOo/o0000oo;)V
+iget-object v6, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v6, +f8
+iget-object v6, v6, Lo0000OOO/o000Oo0;->OooooO0 Lcom/google/android/material/slider/Slider;
+new-instance v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO;
+const/4  v2, 2
+invoke-direct v1, v5, v2, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO;-><init>(Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0; I)V
+invoke-virtual v6, v1, Lo00o0OOo/o0000O;->OooO0O0(Lo00o0OOo/o0000oo;)V
+iget-object v6, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v6, +e5
+iget-object v6, v6, Lo0000OOO/o000Oo0;->o0OoOo0 Landroid/widget/LinearLayout;
+new-instance v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;
+const/4  v2, 4
+invoke-direct v1, v5, v2, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;-><init>(Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0; I)V
+invoke-virtual v6, v1, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+iget-object v6, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v6, +d2
+iget-object v6, v6, Lo0000OOO/o000Oo0;->ooOO Landroid/widget/LinearLayout;
+const-string v1, 'envStatusLayout'
+invoke-static v6, v1, Lkotlin/jvm/internal/Oooo0;->OooO0o(Ljava/lang/Object; Ljava/lang/String;)V
+const/4  v1, 0
+invoke-virtual v6, Landroid/view/ViewGroup;->getChildCount()I
+move-result v2
+if-ge    v1, v2, +1b
+add-int/lit8 v2, v1, 1
+invoke-virtual v6, v1, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+move-result-object v1
+if-eqz   v1, +d
+new-instance v3, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;
+const/4  v4, 5
+invoke-direct v3, v5, v4, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;-><init>(Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0; I)V
+invoke-virtual v1, v3, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+move     v1, v2
+goto     -18
+new-instance v6, Ljava/lang/IndexOutOfBoundsException;
+invoke-direct v6, Ljava/lang/IndexOutOfBoundsException;-><init>()V
+throw    v6
+iget-object v6, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v6, +a3
+iget-object v6, v6, Lo0000OOO/o000Oo0;->Ooooo0o Lcom/google/android/material/button/MaterialButton;
+new-instance v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;
+const/4  v2, 6
+invoke-direct v1, v5, v2, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;-><init>(Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0; I)V
+invoke-virtual v6, v1, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+iget-object v6, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v6, +90
+iget-object v6, v6, Lo0000OOO/o000Oo0;->o00Ooo Landroidx/appcompat/widget/AppCompatEditText;
+const-string v1, 'incomeValueText'
+invoke-static v6, v1, Lkotlin/jvm/internal/Oooo0;->OooO0o(Ljava/lang/Object; Ljava/lang/String;)V
+new-instance v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0o;
+const/4  v2, 0
+invoke-direct v1, v5, v2, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0o;-><init>(Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0; I)V
+invoke-virtual v6, v1, Landroid/widget/TextView;->addTextChangedListener(Landroid/text/TextWatcher;)V
+iget-object v6, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v6, +78
+iget-object v6, v6, Lo0000OOO/o000Oo0;->OoooooO Landroidx/appcompat/widget/AppCompatEditText;
+const-string v1, 'costValueText'
+invoke-static v6, v1, Lkotlin/jvm/internal/Oooo0;->OooO0o(Ljava/lang/Object; Ljava/lang/String;)V
+new-instance v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0o;
+const/4  v2, 1
+invoke-direct v1, v5, v2, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0o;-><init>(Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0; I)V
+invoke-virtual v6, v1, Landroid/widget/TextView;->addTextChangedListener(Landroid/text/TextWatcher;)V
+iget-object v6, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v6, +60
+iget-object v6, v6, Lo0000OOO/o000Oo0;->Ooooooo Lcom/google/android/material/button/MaterialButton;
+new-instance v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;
+const/4  v2, 7
+invoke-direct v1, v5, v2, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;-><init>(Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0; I)V
+invoke-virtual v6, v1, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+invoke-static Lcom/One/WoodenLetter/util/helper/OooO00o;->OooO0O0()Lcom/One/WoodenLetter/util/helper/OooO00o;
+move-result-object v6
+const-string v1, ''
+iget-object v6, v6, Lcom/One/WoodenLetter/util/helper/OooO00o;->OooO00o Landroid/content/SharedPreferences;
+const-string v2, 'JOB_INFO_ARGS'
+invoke-interface v6, v2, v1, Landroid/content/SharedPreferences;->getString(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+move-result-object v6
+new-instance v1, Lcn/woobx/databinding/model/JobInfo;
+invoke-direct v1, Lcn/woobx/databinding/model/JobInfo;-><init>()V
+if-eqz   v6, +14
+invoke-static v6, Lo0O0o0o/o000oOoO;->Ooooo0o(Ljava/lang/CharSequence;)Z
+move-result v2
+if-eqz   v2, +3
+goto     +c
+const-class v2, Lcn/woobx/databinding/model/JobInfo;
+invoke-static v6, v2, Lo0O0oOo/OooOo00;->OooOo0O(Ljava/lang/String; Ljava/lang/Class;)Ljava/lang/Object;
+move-result-object v1
+goto     +5
+move-exception v6
+invoke-static v6, Lo00O/OooO00o;->OooOOO0(Ljava/lang/Throwable;)Lo0O0Oo0/OooOOO0;
+check-cast v1, Lcn/woobx/databinding/model/JobInfo;
+iput-object v1, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0oO Lcn/woobx/databinding/model/JobInfo;
+iget-object v6, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v6, +22
+if-eqz   v1, +1a
+invoke-virtual v6, v1, Lo0000OOO/o000Oo0;->OooOOo(Lcn/woobx/databinding/model/JobInfo;)V
+iget-object v6, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0;->Oooo0o Lo0000OOO/o000Oo0;
+if-eqz   v6, +f
+iget-object v6, v6, Lo0000OOO/o000Oo0;->o00o0O Landroidx/appcompat/widget/Toolbar;
+new-instance v7, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;
+const/16 v0, 8
+invoke-direct v7, v5, v0, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0OO;-><init>(Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0; I)V
+invoke-virtual v6, v7, Landroidx/appcompat/widget/Toolbar;->setNavigationOnClickListener(Landroid/view/View$OnClickListener;)V
+return-void 
+invoke-static v0, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v7
+const-string v6, 'jobInfo'
+invoke-static v6, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v7
+invoke-static v0, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v7
+invoke-static v0, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v7
+invoke-static v0, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v7
+invoke-static v0, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v7
+invoke-static v0, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v7
+invoke-static v0, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v7
+invoke-static v0, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v7
+invoke-static v0, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v7
+invoke-static v0, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v7
+invoke-static v0, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v7
+invoke-static v0, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v7
+invoke-static v0, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v7
+invoke-static v0, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v7
+invoke-static v0, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v7
+
+==== Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO0; -> invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object; ====
+sget-object v0, Lo0O0OoO0/OooOO0O;->Oooo0o Lo0O0OoO0/OooOO0O;
+iget     v1, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO0;->label I
+const/4  v2, 1
+if-eqz   v1, +10
+if-ne    v1, v2, +6
+invoke-static v6, Lo00O/OooO00o;->Oooo00o(Ljava/lang/Object;)V
+goto     +30
+new-instance v6, Ljava/lang/IllegalStateException;
+const-string v0, "call to 'resume' before 'invoke' with coroutine"
+invoke-direct v6, v0, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+throw    v6
+invoke-static v6, Lo00O/OooO00o;->Oooo00o(Ljava/lang/Object;)V
+iget-object v6, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO0;->this$0 Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO;
+invoke-virtual v6, Landroidx/fragment/app/Fragment;->requireActivity()Landroidx/fragment/app/o0000Ooo;
+move-result-object v6
+const-string v1, 'requireActivity(...)'
+invoke-static v6, v1, Lkotlin/jvm/internal/Oooo0;->OooO0o(Ljava/lang/Object; Ljava/lang/String;)V
+iget-object v1, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO0;->this$0 Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO;
+iget-object v1, v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO;->Oooo0o Lcom/One/WoodenLetter/databinding/FragmentJobScoreResultBinding;
+const/4  v3, 0
+if-eqz   v1, +17
+iget-object v1, v1, Lcom/One/WoodenLetter/databinding/FragmentJobScoreResultBinding;->scrollView Landroidx/core/widget/NestedScrollView;
+const-string v4, 'scrollView'
+invoke-static v1, v4, Lkotlin/jvm/internal/Oooo0;->OooO0o(Ljava/lang/Object; Ljava/lang/String;)V
+iput     v2, v5, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO0;->label I
+const/16 v2, 12
+invoke-static v6, v1, v3, v5, v2, Lcom/One/WoodenLetter/app/share/OooOOO0;->OooO0Oo(Landroidx/fragment/app/o0000Ooo; Landroid/view/View; Ljava/lang/String; Loo0OOoo/OooOOO0; I)Ljava/lang/Object;
+move-result-object v6
+if-ne    v6, v0, +3
+return-object v0
+sget-object v6, Lo0O0Oo0/Oooo0;->OooO00o Lo0O0Oo0/Oooo0;
+return-object v6
+const-string v6, 'binding'
+invoke-static v6, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v3
+
+==== Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO; -> onViewCreated(Landroid/view/View; Landroid/os/Bundle;)V ====
+move-object/from16 v1, v26
+const-string v0, 'view'
+move-object/from16 v2, v27
+invoke-static v2, v0, Lkotlin/jvm/internal/Oooo0;->OooO0oO(Ljava/lang/Object; Ljava/lang/String;)V
+invoke-virtual v1, Landroidx/fragment/app/Fragment;->requireActivity()Landroidx/fragment/app/o0000Ooo;
+move-result-object v0
+invoke-virtual v0, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+move-result-object v0
+const-string v2, 'getWindow(...)'
+invoke-static v0, v2, Lkotlin/jvm/internal/Oooo0;->OooO0o(Ljava/lang/Object; Ljava/lang/String;)V
+const/4  v2, 1
+invoke-static v0, v2, Lcom/One/WoodenLetter/util/OooOO0;->OooO(Landroid/view/Window; Z)V
+invoke-virtual v1, Landroidx/fragment/app/Fragment;->getArguments()Landroid/os/Bundle;
+move-result-object v0
+const/4  v3, 0
+if-eqz   v0, +13
+const-string v4, 'JOB_INFO'
+invoke-virtual v0, v4, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+move-result-object v0
+if-eqz   v0, +b
+const-class v4, Lcn/woobx/databinding/model/JobInfo;
+invoke-static v0, v4, Lo0O0oOo/OooOo00;->OooOo0O(Ljava/lang/String; Ljava/lang/Class;)Ljava/lang/Object;
+move-result-object v0
+check-cast v0, Lcn/woobx/databinding/model/JobInfo;
+goto     +2
+move-object v0, v3
+iput-object v0, v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO;->Oooo0oO Lcn/woobx/databinding/model/JobInfo;
+const-string v4, 'binding'
+if-eqz   v0, +45
+invoke-static v0, Lo00O0Oo/OooO00o;->OooO0oO(Lcn/woobx/databinding/model/JobInfo;)D
+move-result-wide v5
+iput-wide v5, v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO;->Oooo0oo D
+iget-object v0, v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO;->Oooo0o Lcom/One/WoodenLetter/databinding/FragmentJobScoreResultBinding;
+if-eqz   v0, +24
+iget-object v0, v0, Lcom/One/WoodenLetter/databinding/FragmentJobScoreResultBinding;->ratingbar Landroidx/appcompat/widget/AppCompatRatingBar;
+double-to-float v5, v5
+const/16 v6, 20
+int-to-float v6, v6
+div-float/2addr v5, v6
+invoke-virtual v0, v5, Landroid/widget/RatingBar;->setRating(F)V
+iget-object v0, v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO;->Oooo0o Lcom/One/WoodenLetter/databinding/FragmentJobScoreResultBinding;
+if-eqz   v0, +12
+iget-object v0, v0, Lcom/One/WoodenLetter/databinding/FragmentJobScoreResultBinding;->scoreText Landroid/widget/TextView;
+iget-wide v5, v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO;->Oooo0oo D
+invoke-static v5, v6, Lo0O0oOo/OooOo00;->OooOoOO(D)Ljava/lang/String;
+move-result-object v5
+invoke-virtual v0, v5, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+sget-object v0, Lo0O0Oo0/Oooo0;->OooO00o Lo0O0Oo0/Oooo0;
+goto     +f
+move-exception v0
+goto     +9
+invoke-static v4, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v3
+invoke-static v4, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v3
+invoke-static v0, Lo00O/OooO00o;->OooOOO0(Ljava/lang/Throwable;)Lo0O0Oo0/OooOOO0;
+move-result-object v0
+invoke-static v0, Lo0O0Oo0/OooOOO;->OooO00o(Ljava/lang/Object;)Ljava/lang/Throwable;
+move-result-object v0
+if-eqz   v0, +b
+invoke-virtual v1, Landroidx/fragment/app/Fragment;->requireContext()Landroid/content/Context;
+move-result-object v5
+const-string v6, 'requireContext(...)'
+invoke-static v5, v6, v0, v5, Landroidx/recyclerview/widget/o0000O0;->OooOOoo(Landroid/content/Context; Ljava/lang/String; Ljava/lang/Throwable; Landroid/content/Context;)V
+iget-object v0, v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO;->Oooo0o Lcom/One/WoodenLetter/databinding/FragmentJobScoreResultBinding;
+if-eqz   v0, +2fa
+iget-object v0, v0, Lcom/One/WoodenLetter/databinding/FragmentJobScoreResultBinding;->recyclerView Landroidx/recyclerview/widget/RecyclerView;
+new-instance v5, Landroidx/recyclerview/widget/LinearLayoutManager;
+invoke-virtual v1, Landroidx/fragment/app/Fragment;->requireActivity()Landroidx/fragment/app/o0000Ooo;
+invoke-direct v5, v2, Landroidx/recyclerview/widget/LinearLayoutManager;-><init>(I)V
+invoke-virtual v0, v5, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager(Landroidx/recyclerview/widget/o00O00;)V
+invoke-static Lo0O0oOo/OooOo00;->OooO0oO()Lo0O0Oo0O/OooO;
+move-result-object v0
+iget-object v5, v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO;->Oooo0oO Lcn/woobx/databinding/model/JobInfo;
+invoke-static v5, Lkotlin/jvm/internal/Oooo0;->OooO0Oo(Ljava/lang/Object;)V
+new-instance v6, Ljava/math/BigDecimal;
+invoke-virtual v5, Lcn/woobx/databinding/model/JobInfo;->getIncome()I
+move-result v7
+invoke-static v7, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+move-result-object v7
+invoke-direct v6, v7, Ljava/math/BigDecimal;-><init>(Ljava/lang/String;)V
+new-instance v7, Ljava/math/BigDecimal;
+invoke-virtual v5, Lcn/woobx/databinding/model/JobInfo;->getWorkDays()I
+move-result v8
+invoke-static v8, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+move-result-object v8
+invoke-direct v7, v8, Ljava/math/BigDecimal;-><init>(Ljava/lang/String;)V
+new-instance v8, Ljava/math/BigDecimal;
+invoke-virtual v5, Lcn/woobx/databinding/model/JobInfo;->getWorkHours()F
+move-result v5
+invoke-static v5, Ljava/lang/String;->valueOf(F)Ljava/lang/String;
+move-result-object v5
+invoke-direct v8, v5, Ljava/math/BigDecimal;-><init>(Ljava/lang/String;)V
+sget-object v5, Ljava/math/RoundingMode;->HALF_UP Ljava/math/RoundingMode;
+const/4  v9, 2
+invoke-virtual v6, v7, v9, v5, Ljava/math/BigDecimal;->divide(Ljava/math/BigDecimal; I Ljava/math/RoundingMode;)Ljava/math/BigDecimal;
+move-result-object v6
+invoke-virtual v6, v8, v9, v5, Ljava/math/BigDecimal;->divide(Ljava/math/BigDecimal; I Ljava/math/RoundingMode;)Ljava/math/BigDecimal;
+move-result-object v6
+invoke-virtual v6, Ljava/math/BigDecimal;->doubleValue()D
+move-result-wide v6
+new-instance v10, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0O0;
+invoke-static v6, v7, Ljava/lang/String;->valueOf(D)Ljava/lang/String;
+move-result-object v8
+new-array v11, v2, [Ljava/lang/Object;
+const/4  v12, 0
+aput-object v8, v11, v12
+const    v8, 2132020787 # [1.9679946993507682e+38]
+invoke-virtual v1, v8, v11, Landroidx/fragment/app/Fragment;->getString(I [Ljava/lang/Object;)Ljava/lang/String;
+move-result-object v14
+const-string v8, 'getString(...)'
+invoke-static v14, v8, Lkotlin/jvm/internal/Oooo0;->OooO0o(Ljava/lang/Object; Ljava/lang/String;)V
+const-wide/high16 v15, 16434 # [18.0]
+cmpg-double v11, v6, v15
+const-string v13, '%.10f'
+const-string v15, '\\.?0*$'
+const-string v3, '.'
+const-string v16, ''
+if-gez   v11, +d
+const    v6, 2132019878 # [1.967810332247471e+38]
+invoke-virtual v1, v6, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
+move-result-object v6
+move/from16 v28, v12
+move-object v7, v13
+goto     +52
+const-wide/high16 v17, 16456 # [48.0]
+cmpl-double v11, v6, v17
+if-lez   v11, +48
+new-instance v11, Ljava/math/BigDecimal;
+invoke-direct v11, v6, v7, Ljava/math/BigDecimal;-><init>(D)V
+new-instance v6, Ljava/math/BigDecimal;
+move/from16 v28, v12
+move-object v7, v13
+const-wide/high16 v12, 16440 # [24.0]
+invoke-direct v6, v12, v13, Ljava/math/BigDecimal;-><init>(D)V
+invoke-virtual v11, v6, v9, v5, Ljava/math/BigDecimal;->divide(Ljava/math/BigDecimal; I Ljava/math/RoundingMode;)Ljava/math/BigDecimal;
+move-result-object v6
+invoke-virtual v6, Ljava/math/BigDecimal;->doubleValue()D
+move-result-wide v11
+invoke-static v11, v12, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+move-result-object v6
+new-array v11, v2, [Ljava/lang/Object;
+aput-object v6, v11, v28
+invoke-static v11, v2, Ljava/util/Arrays;->copyOf([Ljava/lang/Object; I)[Ljava/lang/Object;
+move-result-object v6
+invoke-static v7, v6, Ljava/lang/String;->format(Ljava/lang/String; [Ljava/lang/Object;)Ljava/lang/String;
+move-result-object v6
+new-instance v11, Lo0O0o0o/Oooo000;
+invoke-direct v11, v15, Lo0O0o0o/Oooo000;-><init>(Ljava/lang/String;)V
+invoke-virtual v11, v6, Lo0O0o0o/Oooo000;->OooO0oo(Ljava/lang/String;)Ljava/lang/String;
+move-result-object v6
+invoke-static v6, v3, Lo0O0o0o/o0OOO0o;->Oooo0(Ljava/lang/String; Ljava/lang/String;)Z
+move-result v11
+if-eqz   v11, +6
+invoke-static v6, Lo0O0o0o/o000oOoO;->OoooO(Ljava/lang/String;)Ljava/lang/String;
+move-result-object v6
+new-array v11, v2, [Ljava/lang/Object;
+aput-object v6, v11, v28
+const    v6, 2132019877 # [1.967810129423375e+38]
+invoke-virtual v1, v6, v11, Landroidx/fragment/app/Fragment;->getString(I [Ljava/lang/Object;)Ljava/lang/String;
+move-result-object v6
+goto     +6
+move/from16 v28, v12
+move-object v7, v13
+move-object/from16 v6, v16
+invoke-static v6, Lkotlin/jvm/internal/Oooo0;->OooO0Oo(Ljava/lang/Object;)V
+invoke-virtual v1, Landroidx/fragment/app/Fragment;->requireActivity()Landroidx/fragment/app/o0000Ooo;
+move-result-object v11
+const    v12, 2131101045 # [1.7814488596139503e+38]
+invoke-virtual v11, v12, Landroid/content/Context;->getColor(I)I
+move-result v13
+const    v11, 2131230974 # [1.807801591587879e+38]
+const/high16 v12, -256 # [-1.7014118346046923e+38]
+move-object/from16 v25, v15
+move-object v15, v6
+move-object/from16 v6, v25
+invoke-direct/range v10 ... v15, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0O0;-><init>(I I I Ljava/lang/String; Ljava/lang/String;)V
+invoke-virtual v0, v10, Lo0O0Oo0O/OooO;->add(Ljava/lang/Object;)Z
+iget-object v10, v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO;->Oooo0oO Lcn/woobx/databinding/model/JobInfo;
+invoke-static v10, Lkotlin/jvm/internal/Oooo0;->OooO0Oo(Ljava/lang/Object;)V
+new-instance v11, Ljava/math/BigDecimal;
+invoke-virtual v10, Lcn/woobx/databinding/model/JobInfo;->getWorkHours()F
+move-result v12
+invoke-static v12, Ljava/lang/String;->valueOf(F)Ljava/lang/String;
+move-result-object v12
+invoke-direct v11, v12, Ljava/math/BigDecimal;-><init>(Ljava/lang/String;)V
+new-instance v12, Ljava/math/BigDecimal;
+invoke-virtual v10, Lcn/woobx/databinding/model/JobInfo;->getWorkDays()I
+move-result v10
+invoke-static v10, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+move-result-object v10
+invoke-direct v12, v10, Ljava/math/BigDecimal;-><init>(Ljava/lang/String;)V
+new-instance v10, Ljava/math/BigDecimal;
+const-string v13, '4.4'
+invoke-direct v10, v13, Ljava/math/BigDecimal;-><init>(Ljava/lang/String;)V
+invoke-virtual v11, v12, Ljava/math/BigDecimal;->multiply(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+move-result-object v11
+invoke-virtual v11, v10, v9, v5, Ljava/math/BigDecimal;->divide(Ljava/math/BigDecimal; I Ljava/math/RoundingMode;)Ljava/math/BigDecimal;
+move-result-object v10
+invoke-virtual v10, Ljava/math/BigDecimal;->doubleValue()D
+move-result-wide v10
+new-instance v19, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0O0;
+invoke-static v10, v11, Lo0O0oOo/OooOo00;->OooOoOO(D)Ljava/lang/String;
+move-result-object v12
+new-array v13, v2, [Ljava/lang/Object;
+const/4  v14, 0
+aput-object v12, v13, v14
+const    v12, 2132020788 # [1.9679949021748643e+38]
+invoke-virtual v1, v12, v13, Landroidx/fragment/app/Fragment;->getString(I [Ljava/lang/Object;)Ljava/lang/String;
+move-result-object v12
+invoke-static v12, v8, Lkotlin/jvm/internal/Oooo0;->OooO0o(Ljava/lang/Object; Ljava/lang/String;)V
+const-wide/high16 v17, 16457 # [50.0]
+cmpl-double v8, v10, v17
+const/16 v13, 40
+if-ltz   v8, +49
+new-instance v8, Ljava/math/BigDecimal;
+invoke-direct v8, v10, v11, Ljava/math/BigDecimal;-><init>(D)V
+new-instance v10, Ljava/math/BigDecimal;
+invoke-direct v10, v13, Ljava/math/BigDecimal;-><init>(I)V
+invoke-virtual v8, v10, Ljava/math/BigDecimal;->subtract(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+move-result-object v8
+invoke-virtual v8, v9, v5, Ljava/math/BigDecimal;->setScale(I Ljava/math/RoundingMode;)Ljava/math/BigDecimal;
+move-result-object v5
+invoke-virtual v5, Ljava/math/BigDecimal;->doubleValue()D
+move-result-wide v10
+invoke-static v10, v11, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+move-result-object v5
+new-array v8, v2, [Ljava/lang/Object;
+aput-object v5, v8, v14
+invoke-static v8, v2, Ljava/util/Arrays;->copyOf([Ljava/lang/Object; I)[Ljava/lang/Object;
+move-result-object v5
+invoke-static v7, v5, Ljava/lang/String;->format(Ljava/lang/String; [Ljava/lang/Object;)Ljava/lang/String;
+move-result-object v5
+new-instance v7, Lo0O0o0o/Oooo000;
+invoke-direct v7, v6, Lo0O0o0o/Oooo000;-><init>(Ljava/lang/String;)V
+invoke-virtual v7, v5, Lo0O0o0o/Oooo000;->OooO0oo(Ljava/lang/String;)Ljava/lang/String;
+move-result-object v5
+invoke-static v5, v3, Lo0O0o0o/o0OOO0o;->Oooo0(Ljava/lang/String; Ljava/lang/String;)Z
+move-result v3
+if-eqz   v3, +6
+invoke-static v5, Lo0O0o0o/o000oOoO;->OoooO(Ljava/lang/String;)Ljava/lang/String;
+move-result-object v5
+new-array v3, v2, [Ljava/lang/Object;
+aput-object v5, v3, v14
+const    v5, 2132019902 # [1.967815200025776e+38]
+invoke-virtual v1, v5, v3, Landroidx/fragment/app/Fragment;->getString(I [Ljava/lang/Object;)Ljava/lang/String;
+move-result-object v16
+move-object/from16 v24, v16
+goto     +4c
+const-wide/high16 v20, 16452 # [40.0]
+cmpg-double v8, v10, v20
+if-gez   v8, -7
+new-instance v8, Ljava/math/BigDecimal;
+invoke-direct v8, v13, Ljava/math/BigDecimal;-><init>(I)V
+new-instance v13, Ljava/math/BigDecimal;
+invoke-direct v13, v10, v11, Ljava/math/BigDecimal;-><init>(D)V
+invoke-virtual v8, v13, Ljava/math/BigDecimal;->subtract(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+move-result-object v8
+invoke-virtual v8, v9, v5, Ljava/math/BigDecimal;->setScale(I Ljava/math/RoundingMode;)Ljava/math/BigDecimal;
+move-result-object v5
+invoke-virtual v5, Ljava/math/BigDecimal;->doubleValue()D
+move-result-wide v10
+invoke-static v10, v11, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+move-result-object v5
+new-array v8, v2, [Ljava/lang/Object;
+aput-object v5, v8, v14
+invoke-static v8, v2, Ljava/util/Arrays;->copyOf([Ljava/lang/Object; I)[Ljava/lang/Object;
+move-result-object v5
+invoke-static v7, v5, Ljava/lang/String;->format(Ljava/lang/String; [Ljava/lang/Object;)Ljava/lang/String;
+move-result-object v5
+new-instance v7, Lo0O0o0o/Oooo000;
+invoke-direct v7, v6, Lo0O0o0o/Oooo000;-><init>(Ljava/lang/String;)V
+invoke-virtual v7, v5, Lo0O0o0o/Oooo000;->OooO0oo(Ljava/lang/String;)Ljava/lang/String;
+move-result-object v5
+invoke-static v5, v3, Lo0O0o0o/o0OOO0o;->Oooo0(Ljava/lang/String; Ljava/lang/String;)Z
+move-result v3
+if-eqz   v3, +6
+invoke-static v5, Lo0O0o0o/o000oOoO;->OoooO(Ljava/lang/String;)Ljava/lang/String;
+move-result-object v5
+new-array v3, v2, [Ljava/lang/Object;
+aput-object v5, v3, v14
+const    v5, 2132019976 # [1.9678302090088826e+38]
+invoke-virtual v1, v5, v3, Landroidx/fragment/app/Fragment;->getString(I [Ljava/lang/Object;)Ljava/lang/String;
+move-result-object v16
+goto     -4d
+invoke-static/range v24, Lkotlin/jvm/internal/Oooo0;->OooO0Oo(Ljava/lang/Object;)V
+invoke-virtual v1, Landroidx/fragment/app/Fragment;->requireActivity()Landroidx/fragment/app/o0000Ooo;
+move-result-object v3
+const    v5, 2131100037 # [1.7812444129251455e+38]
+invoke-virtual v3, v5, Landroid/content/Context;->getColor(I)I
+move-result v21
+invoke-virtual v1, Landroidx/fragment/app/Fragment;->requireActivity()Landroidx/fragment/app/o0000Ooo;
+move-result-object v3
+invoke-virtual v3, v5, Landroid/content/Context;->getColor(I)I
+move-result v3
+const    v5, 1045220557 # [0.20000000298023224]
+invoke-static v5, v3, Lcom/One/WoodenLetter/util/OooOO0;->OooO0O0(F I)I
+move-result v22
+const    v20, 2131230901 # [1.8077867854288682e+38]
+move-object/from16 v23, v12
+invoke-direct/range v19 ... v24, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO0O0;-><init>(I I I Ljava/lang/String; Ljava/lang/String;)V
+move-object/from16 v3, v19
+invoke-virtual v0, v3, Lo0O0Oo0O/OooO;->add(Ljava/lang/Object;)Z
+invoke-virtual v0, Lo0O0Oo0O/OooO;->OooOO0()Lo0O0Oo0O/OooO;
+move-result-object v0
+new-instance v3, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO00o;
+const    v5, 2131558838 # [1.8743003110107954e+38]
+const/4  v6, 0
+invoke-direct v3, v5, v14, v6, Lcom/One/WoodenLetter/program/calculator/jobscore/OooO00o;-><init>(I I Ljava/util/List;)V
+invoke-virtual v3, v0, Lo00Oo0O0/OooOOOO;->setList(Ljava/util/Collection;)V
+iget-object v0, v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO;->Oooo0o Lcom/One/WoodenLetter/databinding/FragmentJobScoreResultBinding;
+if-eqz   v0, +eb
+iget-object v0, v0, Lcom/One/WoodenLetter/databinding/FragmentJobScoreResultBinding;->recyclerView Landroidx/recyclerview/widget/RecyclerView;
+invoke-virtual v0, v3, Landroidx/recyclerview/widget/RecyclerView;->setAdapter(Landroidx/recyclerview/widget/o000O;)V
+invoke-virtual v1, Landroidx/fragment/app/Fragment;->getResources()Landroid/content/res/Resources;
+move-result-object v0
+const    v3, 2130903070 # [1.741294759201121e+38]
+invoke-virtual v0, v3, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+move-result-object v0
+const-string v3, 'getStringArray(...)'
+invoke-static v0, v3, Lkotlin/jvm/internal/Oooo0;->OooO0o(Ljava/lang/Object; Ljava/lang/String;)V
+iget-wide v5, v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO;->Oooo0oo D
+const-wide/16 v7, 0 # [0.0]
+cmpg-double v3, v5, v7
+const-string v7, 'Array is empty.'
+if-gtz   v3, +f
+array-length v3, v0
+if-eqz   v3, +6
+aget-object v0, v0, v14
+goto/16  +73
+new-instance v0, Ljava/util/NoSuchElementException;
+invoke-direct v0, v7, Ljava/util/NoSuchElementException;-><init>(Ljava/lang/String;)V
+throw    v0
+const-wide v10, 4576918229304087675 # [0.01]
+cmpg-double v3, v10, v5
+if-gtz   v3, +e
+const-wide v10, 4632232284352382239 # [49.99]
+cmpg-double v3, v5, v10
+if-gtz   v3, +5
+aget-object v0, v0, v2
+goto     +57
+cmpg-double v3, v17, v5
+if-gtz   v3, +e
+const-wide v10, 4633639659235935519 # [59.99]
+cmpg-double v3, v5, v10
+if-gtz   v3, +5
+aget-object v0, v0, v9
+goto     +47
+const-wide/high16 v10, 16462 # [60.0]
+cmpg-double v3, v10, v5
+if-gtz   v3, +f
+const-wide v10, 4634625525341864591 # [69.99]
+cmpg-double v3, v5, v10
+if-gtz   v3, +6
+const/4  v3, 3
+aget-object v0, v0, v3
+goto     +34
+const-wide v10, 4634626229029306368 # [70.0]
+cmpg-double v3, v10, v5
+if-gtz   v3, +f
+const-wide v10, 4636032900225417871 # [89.99]
+cmpg-double v3, v5, v10
+if-gtz   v3, +6
+const/4  v3, 4
+aget-object v0, v0, v3
+goto     +1e
+const-wide v10, 4636033603912859648 # [90.0]
+cmpg-double v3, v10, v5
+if-gtz   v3, +f
+const-wide v10, 4637440275108971151 # [109.99]
+cmpg-double v3, v5, v10
+if-gtz   v3, +6
+const/4  v3, 5
+aget-object v0, v0, v3
+goto     +8
+array-length v3, v0
+if-eqz   v3, +52
+array-length v3, v0
+sub-int/2addr v3, v2
+aget-object v0, v0, v3
+iget-object v3, v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO;->Oooo0o Lcom/One/WoodenLetter/databinding/FragmentJobScoreResultBinding;
+if-eqz   v3, +45
+iget-object v3, v3, Lcom/One/WoodenLetter/databinding/FragmentJobScoreResultBinding;->scoreTagText Landroid/widget/TextView;
+invoke-virtual v0, Ljava/lang/String;->toString()Ljava/lang/String;
+move-result-object v0
+invoke-virtual v3, v0, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+iget-object v0, v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO;->Oooo0o Lcom/One/WoodenLetter/databinding/FragmentJobScoreResultBinding;
+if-eqz   v0, +33
+iget-object v0, v0, Lcom/One/WoodenLetter/databinding/FragmentJobScoreResultBinding;->info Landroidx/appcompat/widget/AppCompatImageView;
+new-instance v3, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0O;
+invoke-direct v3, v1, v14, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0O;-><init>(Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO; I)V
+invoke-virtual v0, v3, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+iget-object v0, v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO;->Oooo0o Lcom/One/WoodenLetter/databinding/FragmentJobScoreResultBinding;
+if-eqz   v0, +20
+iget-object v0, v0, Lcom/One/WoodenLetter/databinding/FragmentJobScoreResultBinding;->back Landroidx/appcompat/widget/AppCompatImageView;
+new-instance v3, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0O;
+invoke-direct v3, v1, v2, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0O;-><init>(Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO; I)V
+invoke-virtual v0, v3, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+iget-object v0, v1, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO;->Oooo0o Lcom/One/WoodenLetter/databinding/FragmentJobScoreResultBinding;
+if-eqz   v0, +d
+iget-object v0, v0, Lcom/One/WoodenLetter/databinding/FragmentJobScoreResultBinding;->share Landroidx/appcompat/widget/AppCompatImageView;
+new-instance v2, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0O;
+invoke-direct v2, v1, v9, Lcom/One/WoodenLetter/program/calculator/jobscore/OooOO0O;-><init>(Lcom/One/WoodenLetter/program/calculator/jobscore/OooOOO; I)V
+invoke-virtual v0, v2, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+return-void 
+invoke-static v4, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+const/4  v6, 0
+throw    v6
+const/4  v6, 0
+invoke-static v4, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v6
+const/4  v6, 0
+invoke-static v4, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v6
+const/4  v6, 0
+invoke-static v4, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v6
+new-instance v0, Ljava/util/NoSuchElementException;
+invoke-direct v0, v7, Ljava/util/NoSuchElementException;-><init>(Ljava/lang/String;)V
+throw    v0
+const/4  v6, 0
+invoke-static v4, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v6
+move-object v6, v3
+invoke-static v4, Lkotlin/jvm/internal/Oooo0;->OooOOO(Ljava/lang/String;)V
+throw    v6
+

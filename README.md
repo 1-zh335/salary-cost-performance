@@ -3,6 +3,8 @@
 > 生成时间：2026-12-13 · 环境：Windows 10 LTSC 1809 / 标准用户 / Chrome 152
 > 结论类文字均标注证据来源；未经实测的内容单列在文末「未验证 / 待确认」。
 
+**在线直接算**：<https://1-zh335.github.io/salary-cost-performance/> · **仓库**：<https://github.com/1-zh335/salary-cost-performance>
+
 ---
 
 ## 0. 一页结论

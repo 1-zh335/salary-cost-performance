@@ -3,286 +3,329 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>工资性价比 · 离线复刻版</title>
+<title>工资性价比 · 离线工作台</title>
 <style>
   :root{
-    --paper:#F4F3EE;
-    --paper-2:#FBFAF7;
-    --ink:#191C1B;
-    --ink-2:#5C615D;
-    --ink-3:#8A8F8A;
-    --rule:#D7D5CA;
-    --rule-2:#E7E5DC;
-    --indigo:#27356B;
-    --indigo-soft:#E7E9F2;
-    --brick:#A23B2A;
-    --moss:#3F5D46;
+    --paper:#F4F3EE; --paper-2:#FBFAF7; --ink:#191C1B; --ink-2:#5C615D; --ink-3:#8A8F8A;
+    --rule:#D7D5CA; --rule-2:#E7E5DC; --indigo:#27356B; --indigo-soft:#E7E9F2;
+    --brick:#A23B2A; --moss:#3F5D46; --amber:#8A6A1F;
     --num:Cambria,"Georgia",serif;
     --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:var(--sans);
-    font-size:15px;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
+    background:var(--paper); color:var(--ink); font-family:var(--sans);
+    font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased;
     background-image:linear-gradient(90deg,rgba(39,53,107,.022) 1px,transparent 1px);
-    background-size:64px 100%;
-    background-position:-1px 0;
+    background-size:64px 100%; background-position:-1px 0;
   }
-  .wrap{max-width:1080px;margin:0 auto;padding:48px 28px 96px}
+  .wrap{max-width:1120px;margin:0 auto;padding:44px 28px 96px}
 
-  header.masthead{border-bottom:1.5px solid var(--ink);padding-bottom:18px;margin-bottom:8px}
-  .masthead h1{
-    font-size:34px;font-weight:700;letter-spacing:.02em;margin:0 0 6px;
-    font-feature-settings:"palt" 1;
+  header.masthead{border-bottom:1.5px solid var(--ink);padding-bottom:16px}
+  .masthead h1{font-size:32px;font-weight:700;letter-spacing:.02em;margin:0 0 4px;font-feature-settings:"palt" 1}
+  .masthead p{margin:0;color:var(--ink-2);font-size:13.5px;max-width:64ch}
+  .masthead .src{display:inline-block;margin-top:9px;font-size:12px;color:var(--ink-3);border:1px solid var(--rule);padding:2px 8px;border-radius:2px}
+
+  nav.tabs{display:flex;gap:2px;margin-top:20px;border-bottom:1px solid var(--rule)}
+  nav.tabs button{
+    font-family:var(--sans);font-size:13.5px;color:var(--ink-2);background:transparent;
+    border:0;border-bottom:2px solid transparent;padding:9px 16px;cursor:pointer;
+    margin-bottom:-1px;transition:.12s;letter-spacing:.02em;
   }
-  .masthead p{margin:0;color:var(--ink-2);font-size:13.5px;max-width:62ch}
-  .masthead .src{display:inline-block;margin-top:10px;font-size:12px;color:var(--ink-3);border:1px solid var(--rule);padding:2px 8px;border-radius:2px}
+  nav.tabs button:hover{color:var(--ink);background:rgba(39,53,107,.04)}
+  nav.tabs button[aria-selected="true"]{color:var(--indigo);border-bottom-color:var(--indigo);font-weight:700}
+  nav.tabs button:focus-visible{outline:2px solid var(--indigo);outline-offset:-2px}
 
-  .grid{display:grid;grid-template-columns:1fr 366px;gap:44px;align-items:start;margin-top:34px}
-  @media (max-width:880px){.grid{grid-template-columns:1fr;gap:28px}}
+  .grid{display:grid;grid-template-columns:1fr 396px;gap:40px;align-items:start;margin-top:30px}
+  @media (max-width:900px){.grid{grid-template-columns:1fr;gap:26px}}
 
-  section.block{margin-bottom:38px}
-  .block h2{
-    font-size:15px;font-weight:700;margin:0 0 4px;letter-spacing:.04em;
-    display:flex;align-items:baseline;gap:10px;
-  }
-  .block h2::before{
-    content:"";display:inline-block;width:18px;height:2px;background:var(--indigo);
-    transform:translateY(-4px);
-  }
-  .block .hint{font-size:12.5px;color:var(--ink-3);margin:0 0 18px;max-width:58ch}
+  section.block{margin-bottom:34px}
+  .block h2{font-size:15px;font-weight:700;margin:0 0 4px;letter-spacing:.04em;display:flex;align-items:baseline;gap:10px}
+  .block h2::before{content:"";display:inline-block;width:18px;height:2px;background:var(--indigo);transform:translateY(-4px)}
+  .block .hint{font-size:12.5px;color:var(--ink-3);margin:0 0 16px;max-width:58ch}
 
-  .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:13px 18px}
   @media (max-width:520px){.fields{grid-template-columns:1fr}}
   .field{display:flex;flex-direction:column;gap:5px}
   .field.wide{grid-column:1 / -1}
   .field label{font-size:12.5px;color:var(--ink-2);letter-spacing:.02em}
   .field label em{font-style:normal;color:var(--ink-3);font-size:11.5px;margin-left:6px}
   input,select{
-    font-family:var(--sans);font-size:15px;color:var(--ink);
-    background:var(--paper-2);border:1px solid var(--rule);
-    border-radius:2px;padding:8px 10px;width:100%;
-    transition:border-color .12s, box-shadow .12s;
+    font-family:var(--sans);font-size:15px;color:var(--ink);background:var(--paper-2);
+    border:1px solid var(--rule);border-radius:2px;padding:8px 10px;width:100%;
+    transition:border-color .12s,box-shadow .12s;
   }
   input[type=number]{font-family:var(--num);font-size:17px;letter-spacing:.01em}
-  input:focus,select:focus{
-    outline:none;border-color:var(--indigo);
-    box-shadow:0 0 0 3px rgba(39,53,107,.10);
-  }
+  input:focus,select:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px rgba(39,53,107,.10)}
   input:hover,select:hover{border-color:#BDBBAF}
 
-  /* 结算单 */
   .slip{
-    position:sticky;top:28px;
-    background:var(--paper-2);
-    border:1px solid var(--rule);
-    border-top:3px solid var(--ink);
-    padding:22px 22px 18px;
-    box-shadow:0 1px 0 rgba(0,0,0,.04);
+    position:sticky;top:24px;background:var(--paper-2);border:1px solid var(--rule);
+    border-top:3px solid var(--ink);padding:20px 20px 16px;box-shadow:0 1px 0 rgba(0,0,0,.04);
   }
   .slip-label{font-size:12px;color:var(--ink-3);letter-spacing:.06em;margin-bottom:2px}
   .score-row{display:flex;align-items:flex-end;gap:14px;margin-bottom:2px}
-  .score{font-family:var(--num);font-size:78px;line-height:.92;font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+  .score{font-family:var(--num);font-size:74px;line-height:.92;font-variant-numeric:tabular-nums;letter-spacing:-.015em}
   .grade{font-size:15px;font-weight:700;padding:3px 9px;border-radius:2px;background:var(--indigo-soft);color:var(--indigo);margin-bottom:12px}
   .grade.warn{background:#F5E9E6;color:var(--brick)}
-
-  .meter{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:12px 0 18px}
-  .meter i{display:block;height:14px;background:var(--rule-2);border-radius:1px}
+  .meter{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:12px 0 16px}
+  .meter i{display:block;height:13px;background:var(--rule-2);border-radius:1px}
   .meter i.on{background:var(--indigo)}
   .meter i.on.warn{background:var(--brick)}
 
-  .kv{display:grid;grid-template-columns:1fr auto;gap:9px 12px;font-size:13.5px;border-top:1px solid var(--rule);padding-top:14px}
+  .kv{display:grid;grid-template-columns:1fr auto;gap:9px 12px;font-size:13.5px;border-top:1px solid var(--rule);padding-top:13px}
   .kv dt{color:var(--ink-2);margin:0}
   .kv dd{margin:0;font-family:var(--num);font-size:17px;font-variant-numeric:tabular-nums;text-align:right}
   .kv dd small{font-family:var(--sans);font-size:11.5px;color:var(--ink-3);margin-left:2px}
+  .kv dd.neg{color:var(--brick)}
+  .kv dd.pos{color:var(--moss)}
 
-  .explain{border-top:1px solid var(--rule);margin-top:16px;padding-top:12px;font-size:12px;color:var(--ink-3);line-height:1.7}
+  .explain{border-top:1px solid var(--rule);margin-top:14px;padding-top:11px;font-size:12px;color:var(--ink-3);line-height:1.7}
   .explain b{color:var(--ink-2);font-weight:600}
   .explain .n{font-family:var(--num);color:var(--ink-2)}
+  .note{background:#FBF7EA;border:1px solid #E8DFC4;padding:9px 11px;border-radius:2px;font-size:12px;color:var(--amber);line-height:1.65;margin-top:12px}
+  .note b{color:#6E5416}
 
-  .actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-  button{
-    font-family:var(--sans);font-size:12.5px;color:var(--indigo);
-    background:transparent;border:1px solid var(--rule);border-radius:2px;
-    padding:6px 11px;cursor:pointer;transition:.12s;
+  .actions{display:flex;gap:9px;margin-top:13px;flex-wrap:wrap}
+  button.act{
+    font-family:var(--sans);font-size:12.5px;color:var(--indigo);background:transparent;
+    border:1px solid var(--rule);border-radius:2px;padding:6px 11px;cursor:pointer;transition:.12s;
   }
-  button:hover{border-color:var(--indigo);background:var(--indigo-soft)}
-  button:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+  button.act:hover{border-color:var(--indigo);background:var(--indigo-soft)}
+  button.act:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
 
-  /* 工资单 */
-  .pay-table{width:100%;border-collapse:collapse;font-size:13.5px}
-  .pay-table th,.pay-table td{padding:8px 6px;border-bottom:1px solid var(--rule-2);text-align:right;font-variant-numeric:tabular-nums}
-  .pay-table th:first-child,.pay-table td:first-child{text-align:left;color:var(--ink-2);font-weight:400}
-  .pay-table thead th{font-size:12px;color:var(--ink-3);font-weight:400;border-bottom:1px solid var(--rule)}
-  .pay-table tr.sum td{font-weight:700;border-top:1px solid var(--ink);border-bottom:none;padding-top:11px}
-  .pay-table .num{font-family:var(--num);font-size:15px}
-  .pay-table .minus{color:var(--brick)}
-  .pay-table .plus{color:var(--moss)}
+  table.calc{width:100%;border-collapse:collapse;font-size:13px;margin-top:16px}
+  table.calc th,table.calc td{padding:7px 4px;border-bottom:1px solid var(--rule-2);text-align:right;font-variant-numeric:tabular-nums}
+  table.calc th:first-child,table.calc td:first-child{text-align:left;color:var(--ink-2);font-weight:400}
+  table.calc thead th{font-size:12px;color:var(--ink-3);font-weight:400;border-bottom:1px solid var(--rule)}
+  table.calc tr.sum td{font-weight:700;border-top:1px solid var(--ink);border-bottom:none;padding-top:10px}
+  table.calc .num{font-family:var(--num);font-size:15px}
+  table.calc .minus{color:var(--brick)}
+  table.calc .plus{color:var(--moss)}
+  table.calc tr.alt td{background:rgba(39,53,107,.03)}
 
-  .readout{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule)}
+  .readout{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:16px;padding-top:13px;border-top:1px dashed var(--rule)}
   .readout div{font-size:12.5px;color:var(--ink-2)}
-  .readout b{display:block;font-family:var(--num);font-size:23px;color:var(--ink);font-weight:400;line-height:1.25}
-  .readout b small{font-size:12px;color:var(--ink-3);font-family:var(--sans);margin-left:2px}
+  .readout b{display:block;font-family:var(--num);font-size:22px;color:var(--ink);font-weight:400;line-height:1.25}
+  .readout b small{font-size:11.5px;color:var(--ink-3);font-family:var(--sans);margin-left:2px}
 
-  details.caliber{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+  details.caliber{margin-top:14px;border-top:1px solid var(--rule);padding-top:11px}
   details.caliber summary{font-size:12.5px;color:var(--ink-2);cursor:pointer;list-style:none}
   details.caliber summary::-webkit-details-marker{display:none}
   details.caliber summary::before{content:"＋ ";color:var(--ink-3)}
   details.caliber[open] summary::before{content:"－ "}
   details.caliber p{font-size:12px;color:var(--ink-3);margin:8px 0 0;line-height:1.75}
 
-  footer.end{margin-top:52px;border-top:1px solid var(--rule);padding-top:14px;font-size:12px;color:var(--ink-3);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer.end{margin-top:48px;border-top:1px solid var(--rule);padding-top:13px;font-size:12px;color:var(--ink-3);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .tag{font-size:11.5px;color:var(--moss);border:1px solid var(--rule);border-radius:2px;padding:1px 7px}
+  .tag.warn{color:var(--amber)}
+  [hidden]{display:none !important}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header class="masthead">
-    <h1>工资性价比</h1>
-    <p>照着一个木函 8.0.6 的「工作性价比计算器」原样复刻：同样的输入、同样的系数、同样的取整口径，断网也能算。</p>
-    <span class="src">公式来源：官方 APK 8.0.6 反汇编 · 已用官方样本对拍</span>
+    <h1>工资性价比 · 离线工作台</h1>
+    <p>三个模块共用一套参数：先按一个木函的口径算性价比，再按这家公司的 21.75 天计薪法算到手，最后看小时工和正式工在同样工时下谁更划算。</p>
+    <span class="src">评分公式：官方 APK 8.0.6 反汇编 · 已对拍 55.34 ｜ 薪资口径：三份真实薪资单复算通过</span>
   </header>
 
-  <div class="grid">
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-view="score">性价比评分</button>
+    <button role="tab" aria-selected="false" data-view="payslip">工资单明细</button>
+    <button role="tab" aria-selected="false" data-view="compare">小时工对比</button>
+  </nav>
 
-    <!-- 左：输入 -->
+  <!-- ============ 1. 评分 ============ -->
+  <div class="grid" id="view-score" role="tabpanel">
     <main>
       <section class="block">
         <h2>你的工作条件</h2>
-        <p class="hint">税后所得指到手的一切（含公积金、奖金）；生活成本指为这份工作每月必须花掉的钱。</p>
+        <p class="hint">税后所得填到手的一切（含公积金、奖金）；生活成本填为这份工作每月必须花掉的钱。</p>
         <div class="fields">
-          <div class="field">
-            <label for="income">税后所得 <em>元 / 月</em></label>
-            <input id="income" type="number" value="4500" min="0" step="100" inputmode="numeric">
-          </div>
-          <div class="field">
-            <label for="cost">生活成本 <em>元 / 月</em></label>
-            <input id="cost" type="number" value="2500" min="0" step="100" inputmode="numeric">
-          </div>
-          <div class="field">
-            <label for="hours">日均工时 <em>小时</em></label>
-            <input id="hours" type="number" value="8" min="0.5" max="24" step="0.5">
-          </div>
-          <div class="field">
-            <label for="commute">通勤时间 <em>分钟 / 天</em></label>
-            <input id="commute" type="number" value="10" min="0" max="600" step="5">
-          </div>
-          <div class="field">
-            <label for="days">工作天数 <em>天 / 月</em></label>
-            <input id="days" type="number" value="22" min="1" max="31" step="1">
-          </div>
-          <div class="field">
-            <label for="edu">学历 <em>系数</em></label>
-            <select id="edu">
-              <option value="0">无大学文凭</option>
-              <option value="1" selected>一般大学</option>
-              <option value="2">一般大学硕博</option>
-              <option value="3">世界一流大学</option>
-              <option value="4">世界一流大学硕博</option>
+          <div class="field"><label for="s-income">税后所得 <em>元 / 月</em></label><input id="s-income" type="number" value="4500" min="0" step="100"></div>
+          <div class="field"><label for="s-cost">生活成本 <em>元 / 月</em></label><input id="s-cost" type="number" value="2500" min="0" step="100"></div>
+          <div class="field"><label for="s-hours">日均工时 <em>小时</em></label><input id="s-hours" type="number" value="8" min="0.5" max="24" step="0.5"></div>
+          <div class="field"><label for="s-commute">通勤时间 <em>分钟 / 天</em></label><input id="s-commute" type="number" value="10" min="0" max="600" step="5"></div>
+          <div class="field"><label for="s-days">工作天数 <em>天 / 月</em></label><input id="s-days" type="number" value="22" min="1" max="31" step="1"></div>
+          <div class="field"><label for="s-edu">学历 <em>系数</em></label>
+            <select id="s-edu">
+              <option value="0">无大学文凭（1.3）</option>
+              <option value="1" selected>一般大学（1.0）</option>
+              <option value="2">一般大学硕博（0.65）</option>
+              <option value="3">世界一流大学（0.65）</option>
+              <option value="4">世界一流大学硕博（0.5）</option>
             </select>
           </div>
-          <div class="field wide">
-            <label for="env">工作环境 / 内容 <em>系数</em></label>
-            <select id="env">
-              <option value="0">对身体健康可能有威胁的工作环境或内容</option>
-              <option value="1">令人郁闷的工作环境或内容</option>
-              <option value="2" selected>正常的工作环境</option>
-              <option value="3">自由舒适的工作环境 / 居家办公</option>
+          <div class="field wide"><label for="s-env">工作环境 / 内容 <em>系数</em></label>
+            <select id="s-env">
+              <option value="0">对身体健康可能有威胁的工作环境或内容（0.65）</option>
+              <option value="1">令人郁闷的工作环境或内容（0.9）</option>
+              <option value="2" selected>正常的工作环境（1.0）</option>
+              <option value="3">自由舒适的工作环境 / 居家办公（1.2）</option>
             </select>
           </div>
         </div>
       </section>
 
       <section class="block">
-        <h2>你的工资单 <span class="tag">工资单口径</span></h2>
-        <p class="hint">按 21.75 天 × 8 小时 = 174 小时计薪。改底薪和加班时数，右边会跟着算出应发、实发和实得时薪。</p>
+        <h2>工时是不是填错了</h2>
+        <p class="hint">这套评分对工时极度敏感：同一笔钱，填 8 小时和填真实 10.65 小时，分数能差出一倍。下面用你工资单里的真实工时对一遍。</p>
         <div class="fields">
-          <div class="field">
-            <label for="basePay">底薪 <em>元 / 月</em></label>
-            <input id="basePay" type="number" value="2430" min="0" step="10">
-          </div>
-          <div class="field">
-            <label for="allow">津贴合计 <em>综合 + 专业 + 年资</em></label>
-            <input id="allow" type="number" value="3870" min="0" step="10">
-          </div>
-          <div class="field">
-            <label for="ot1">平时加班 <em>小时 ×1.5</em></label>
-            <input id="ot1" type="number" value="39" min="0" step="0.5">
-          </div>
-          <div class="field">
-            <label for="ot2">公休加班 <em>小时 ×2</em></label>
-            <input id="ot2" type="number" value="60" min="0" step="0.5">
-          </div>
-          <div class="field">
-            <label for="ot3">法定加班 <em>小时 ×3</em></label>
-            <input id="ot3" type="number" value="4" min="0" step="0.5">
-          </div>
-          <div class="field">
-            <label for="food">食物支出 <em>元 / 月，算恩格尔系数</em></label>
-            <input id="food" type="number" value="2000" min="0" step="100">
-          </div>
-          <div class="field wide">
-            <label for="withhold">代扣合计 <em>社保 + 公积金 + 个税 + 工会</em></label>
-            <input id="withhold" type="number" value="805" min="0" step="1">
-          </div>
+          <div class="field"><label for="s-attend">本月实际出勤天数 <em>天</em></label><input id="s-attend" type="number" value="26" min="1" max="31" step="1"></div>
+          <div class="field"><label for="s-claim-hours">按 8 小时 / 22 天算</label><input id="s-claim-hours" type="text" value="—" readonly></div>
+          <div class="field wide"><label for="s-real-hours">按工资单真实工时算</label><input id="s-real-hours" type="text" value="—" readonly></div>
         </div>
-
-        <table class="pay-table" style="margin-top:22px">
-          <thead><tr><th>项目</th><th>算法</th><th>金额</th></tr></thead>
-          <tbody id="payBody"></tbody>
-        </table>
-
-        <div class="readout">
-          <div>实得时薪<b id="realHourly">—<small>元 / 时</small></b></div>
-          <div>本月总工时<b id="totalHours">—<small>小时</small></b></div>
-          <div>恩格尔系数<b id="engel">—</b></div>
-        </div>
-
-        <details class="caliber">
-          <summary>这些数字的口径</summary>
-          <p>正常时薪 = 底薪 ÷ 174；平时加班 ×1.5、公休加班 ×2、法定加班 ×3，系数与三份真实薪资单反推的费率一致（误差 &lt; 0.01 元）。<br>
-          应发 = 底薪 + 津贴 + 加班费；实发 = 应发 − 代扣。个税按单填写，不在这里推算——真实个税走累计预扣，单月数据推不出来。<br>
-          实得时薪 = 实发 ÷ （174 + 全部加班小时），比「月薪 ÷ 工时」更接近这份工真正的价钱。恩格尔系数 = 食物支出 ÷ 实发，参考线：59% 以上绝对贫困，50–59% 勉强度日，40–50% 小康，30–40% 富裕，30% 以下最富裕。</p>
-        </details>
+        <div class="note" id="s-gap-note"></div>
       </section>
     </main>
 
-    <!-- 右：结算单 -->
     <aside class="slip" aria-live="polite">
       <div class="slip-label">性价比评分</div>
-      <div class="score-row">
-        <span class="score" id="score">55.34</span>
-        <span class="grade" id="grade">较好</span>
-      </div>
+      <div class="score-row"><span class="score" id="score">55.34</span><span class="grade" id="grade">较好</span></div>
       <div class="meter" id="meter"></div>
-
       <dl class="kv">
         <dt>你的时薪</dt><dd><span id="hourly">25.57</span><small>元</small></dd>
         <dt>平均每周工作</dt><dd><span id="weekly">40.0</span><small>小时</small></dd>
       </dl>
-
       <div class="explain">
         评分 = 环境系数 ×（收入项 + 1 + 天数项 + 时间项）× 10<br>
         <b>收入项</b> <span class="n" id="tBase">1.989</span> ＝（税后 − 生活成本）÷（天数 × 工时）× 0.175 × 学历系数<br>
         <b>天数项</b> <span class="n" id="tDays">1.050</span> ＝（（31 − 天数）× 0.16 − 0.6）×（10 ÷ 工时）<br>
         <b>时间项</b> <span class="n" id="tTime">1.495</span> ＝（10 − 工时 − 通勤 ÷ 120）× 0.78
       </div>
-
       <div class="actions">
-        <button id="btnSample" type="button">载入官方样本</button>
-        <button id="btnFill" type="button" title="按每月 26 天折算日均工时">用工资单填税后（26 天估）</button>
+        <button class="act" id="btn-sample" type="button">载入官方样本</button>
+        <button class="act" id="btn-fill-net" type="button" title="用工资单的实发与真实工时回填">用工资单回填</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ============ 2. 工资单 ============ -->
+  <div class="grid" id="view-payslip" role="tabpanel" hidden>
+    <main>
+      <section class="block">
+        <h2>固定薪资与津贴</h2>
+        <p class="hint">工资单上「固定薪资合计」= 底薪 + 各项津贴。加班费只以底薪为基数，津贴不参与折算。</p>
+        <div class="fields">
+          <div class="field"><label for="p-base">底薪 <em>元 / 月</em></label><input id="p-base" type="number" value="2430" min="0" step="10"></div>
+          <div class="field"><label for="p-lead">主管津贴 <em>元 / 月</em></label><input id="p-lead" type="number" value="0" min="0" step="50"></div>
+          <div class="field"><label for="p-general">综合津贴 <em>元 / 月</em></label><input id="p-general" type="number" value="1116" min="0" step="10"></div>
+          <div class="field"><label for="p-tech">专业津贴 <em>元 / 月</em></label><input id="p-tech" type="number" value="2604" min="0" step="10"></div>
+          <div class="field"><label for="p-special">特别津贴 <em>元 / 月</em></label><input id="p-special" type="number" value="0" min="0" step="10"></div>
+          <div class="field"><label for="p-senior">年资津贴 <em>元 / 月</em></label><input id="p-senior" type="number" value="150" min="0" step="10"></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>加班与出勤</h2>
+        <p class="hint">正常单价 = 底薪 ÷ 21.75 ÷ 8 = 底薪 ÷ 174；平时 ×1.5、公休 ×2、法定 ×3。</p>
+        <div class="fields">
+          <div class="field"><label for="p-ot1">平时加班 <em>小时 ×1.5</em></label><input id="p-ot1" type="number" value="39" min="0" step="0.5"></div>
+          <div class="field"><label for="p-ot2">公休加班 <em>小时 ×2</em></label><input id="p-ot2" type="number" value="60" min="0" step="0.5"></div>
+          <div class="field"><label for="p-ot3">法定加班 <em>小时 ×3</em></label><input id="p-ot3" type="number" value="4" min="0" step="0.5"></div>
+          <div class="field"><label for="p-night">夜班天数 <em>天，12 元 / 天</em></label><input id="p-night" type="number" value="22" min="0" step="1"></div>
+          <div class="field"><label for="p-absence">缺勤时数 <em>只填无薪的</em></label><input id="p-absence" type="number" value="0" min="0" step="0.5"></div>
+          <div class="field"><label for="p-duedays">当月应出勤工时 <em>缺勤扣款分母</em></label><input id="p-duedays" type="number" value="184" min="1" step="1"></div>
+        </div>
+        <div class="note">
+          <b>缺勤扣款怎么算：</b>制度里没有公式，但工资单能对上——<code>固定薪资 ÷ 当月应出勤工时 × 缺勤时数</code>（4500 ÷ 184 = 24.46 元/时，吻合到分）。
+          注意两件事：① 这里的「缺勤时数」包含年假、调休等<b>带薪</b>未出勤，别全当无薪；② 应出勤工时随月份变（184 = 23 天 × 8 小时），不是固定 174。
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>代扣与餐费</h2>
+        <div class="fields">
+          <div class="field"><label for="p-social">社保代扣 <em>元</em></label><input id="p-social" type="number" value="519.96" min="0" step="0.01"></div>
+          <div class="field"><label for="p-fund">公积金代扣 <em>元</em></label><input id="p-fund" type="number" value="182" min="0" step="0.01"></div>
+          <div class="field"><label for="p-tax">薪资个税 <em>元，按工资单填</em></label><input id="p-tax" type="number" value="103.18" min="0" step="0.01"></div>
+          <div class="field"><label for="p-union">工会代扣 <em>元</em></label><input id="p-union" type="number" value="0" min="0" step="0.01"></div>
+          <div class="field"><label for="p-meal">用餐代扣 <em>元</em></label><input id="p-meal" type="number" value="53.33" min="0" step="0.01"></div>
+          <div class="field"><label for="p-dorm">住宿扣款 <em>元</em></label><input id="p-dorm" type="number" value="30" min="0" step="0.01"></div>
+          <div class="field wide"><label for="p-food">食物支出 <em>元 / 月，用于恩格尔系数</em></label><input id="p-food" type="number" value="2000" min="0" step="100"></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="slip" aria-live="polite">
+      <div class="slip-label">本月实发</div>
+      <div class="score-row"><span class="score" id="p-net">—</span><span class="grade" id="p-net-tag">元</span></div>
+
+      <dl class="kv">
+        <dt>正常单价</dt><dd><span id="p-rate">—</span><small>元 / 时</small></dd>
+        <dt>总工时</dt><dd><span id="p-hours">—</span><small>小时</small></dd>
+        <dt>实得时薪</dt><dd><span id="p-realhourly">—</span><small>元 / 时</small></dd>
+        <dt>恩格尔系数</dt><dd><span id="p-engel">—</span></dd>
+      </dl>
+
+      <table class="calc" id="p-table"></table>
+      <details class="caliber">
+        <summary>口径说明</summary>
+        <p>应发 = 固定薪资 + 夜班补助 + 三类加班费；应扣 = 缺勤 + 餐费 + 住宿；代扣 = 社保 + 公积金 + 个税 + 工会。<br>
+        实得时薪 = 实发 ÷（174 + 全部加班小时）。个税按工资单填，不在这里推算——真实个税走累计预扣，单月数据推不出来。</p>
+      </details>
+    </aside>
+  </div>
+
+  <!-- ============ 3. 小时工对比 ============ -->
+  <div class="grid" id="view-compare" role="tabpanel" hidden>
+    <main>
+      <section class="block">
+        <h2>工时怎么排</h2>
+        <p class="hint">同一个月里，工时拆成「工作日加班」还是「公休日上班」，钱差很多：前者 1.5 倍，后者 2 倍。</p>
+        <div class="fields">
+          <div class="field wide"><label for="c-preset">休息制度</label>
+            <select id="c-preset">
+              <option value="22,8,10">全勤：工作日 22 天 + 双休都上班（30 天 × 10h = 300h）</option>
+              <option value="22,4,10">上六休一：工作日 22 天 + 双休出勤 4 天（260h）</option>
+              <option value="21,0,10" selected>上五休二：工作日 21 天 + 双休全休（210h）</option>
+              <option value="17,8,10">工作日休一天、双休照上（25 天 × 10h = 250h）</option>
+              <option value="13,8,10">工作日休两天、双休照上（21 天 × 10h = 210h）</option>
+              <option value="custom">自定义</option>
+            </select>
+          </div>
+          <div class="field"><label for="c-days">工作日天数 <em>天</em></label><input id="c-days" type="number" value="21" min="0" max="31" step="1"></div>
+          <div class="field"><label for="c-rest">双休日出勤 <em>天</em></label><input id="c-rest" type="number" value="0" min="0" max="15" step="1"></div>
+          <div class="field"><label for="c-hpd">每天工时 <em>小时</em></label><input id="c-hpd" type="number" value="10" min="0" max="24" step="0.5"></div>
+          <div class="field"><label for="c-legal">法定加班 <em>小时</em></label><input id="c-legal" type="number" value="0" min="0" step="0.5"></div>
+          <div class="field wide"><label for="c-price">小时工单价 <em>元 / 时</em></label><input id="c-price" type="number" value="22" min="0" step="0.5"></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>对比结果</h2>
+        <p class="hint">两边都干满同样的工时。正式工按上面的参数现算，不用工作簿里的旧快照。</p>
+        <table class="calc" id="c-table"></table>
+        <div class="note" id="c-verdict"></div>
+      </section>
+    </main>
+
+    <aside class="slip" aria-live="polite">
+      <div class="slip-label">同样工时下</div>
+      <div class="score-row"><span class="score" id="c-diff">—</span><span class="grade" id="c-diff-tag">差价</span></div>
+
+      <dl class="kv">
+        <dt>正式工实发</dt><dd><span id="c-net">—</span><small>元</small></dd>
+        <dt>小时工实发</dt><dd><span id="c-hourly-net">—</span><small>元</small></dd>
+        <dt>盈亏平衡单价</dt><dd><span id="c-breakeven">—</span><small>元 / 时</small></dd>
+        <dt>总工时</dt><dd><span id="c-hours-total">—</span><small>小时</small></dd>
+      </dl>
+
+      <div class="explain">
+        <b>盈亏平衡单价</b> = 正式工实发 ÷ 总工时。<br>
+        小时工报价高于它，选小时工；低于它，选正式工。这个数字随你的底薪和津贴走，不是一个固定值。
+      </div>
+      <div class="note">
+        <b>注意：</b>工作表里流传的「19 元分水岭」对应的是固定薪资 3,100 元、社保不计入的旧参数。你的档位不同，分水岭也不同——以上面实时算出的为准。
       </div>
     </aside>
   </div>
 
   <footer class="end">
-    <span>50 分及格：50–60 较好 · 60–70 良好 · 70–90 优秀 · 90–110 百分优秀 · 110 以上超百分优秀</span>
+    <span>评分口径来自一个木函 8.0.6（官方样本对拍 55.34）· 薪资口径来自真实工资单与自建核算表</span>
     <span>纯本地计算 · 不联网 · 不上传</span>
   </footer>
 </div>
@@ -294,44 +337,34 @@
   var EDU = [1.3, 1.0, 0.65, 0.65, 0.5];
   var ENV = [0.65, 0.9, 1.0, 1.2];
 
-  // 与 Java BigDecimal.setScale(2, HALF_UP) 对齐：对二进制实值做四舍五入
   function halfUp2(x) {
     if (!isFinite(x)) return 0;
     var sign = x < 0 ? -1 : 1;
     var a = Math.abs(x) * 100;
-    var r = Math.floor(a + 0.5 + 1e-9) / 100;
-    return sign * r;
+    return sign * Math.floor(a + 0.5 + 1e-9) / 100;
   }
   function f32(x) { return Math.fround(x); }
-  function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; }
-  function sel(id) { return parseInt(document.getElementById(id).value, 10) || 0; }
-  function fmt(x, d) { return Number(x).toFixed(d === undefined ? 2 : d); }
-
-  // 一个木函「工作性价比计算器」评分（逐行对照 smali 还原）
-  function jobScore(p) {
-    var edu = EDU[p.edu], env = ENV[p.env];
-
-    // 时薪：先 收入÷天数 保留 2 位，再 ÷工时 保留 2 位
-    var hourly = halfUp2(halfUp2(p.income / p.days) / p.hours);
-    var weekly = halfUp2(p.hours * p.days / 4.4);
-
-    // 时间项：以每天 10 小时为基准，通勤按半天折算
-    var t = (10 - (p.hours + p.commute / 60 * 0.5)) * 0.78;
-    if (t < 0) t = t * 0.6;
-
-    // 天数项：以每月 31 天为基准
-    var d = ((31 - p.days) * 0.16 - 0.6) * f32(10 / p.hours);
-
-    // 收入项：float 精度参与运算
-    var base = f32(f32(p.income - p.cost) / f32(p.days * p.hours));
-    base = base * 0.175 * edu;
-
-    var total = base <= 0 ? base : base + 1 + d + t;
-    var score = halfUp2(env * total * 10);
-
-    return { score: score, hourly: hourly, weekly: weekly, base: base, days: d, time: t, neg: base <= 0 };
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function fmt(x, d) {
+    var v = Number(x);
+    if (!isFinite(v)) v = 0;
+    if (Math.abs(v) < 5e-9) v = 0;          // 抹掉 -0.00
+    return v.toFixed(d === undefined ? 2 : d);
   }
 
+  // ---------- 一个木函评分 ----------
+  function jobScore(p) {
+    var edu = EDU[p.edu], env = ENV[p.env];
+    var hourly = halfUp2(halfUp2(p.income / p.days) / p.hours);
+    var weekly = halfUp2(p.hours * p.days / 4.4);
+    var a = (10 - (p.hours + p.commute / 60 * 0.5)) * 0.78;
+    if (a < 0) a = a * 0.6;
+    var b = ((31 - p.days) * 0.16 - 0.6) * f32(10 / p.hours);
+    var base = f32(f32(p.income - p.cost) / f32(p.days * p.hours)) * 0.175 * edu;
+    var total = base <= 0 ? base : base + 1 + b + a;
+    return { score: halfUp2(env * total * 10), hourly: hourly, weekly: weekly, base: base, a: a, b: b };
+  }
   function grade(score) {
     if (score < 50) return { text: "一般", warn: true };
     if (score < 60) return { text: "较好", warn: false };
@@ -340,114 +373,260 @@
     if (score < 110) return { text: "百分优秀", warn: false };
     return { text: "超百分优秀", warn: false };
   }
-
   function renderMeter(score) {
-    var meter = document.getElementById("meter");
-    var filled = Math.max(0, Math.min(20, Math.round(score / 5)));
-    var g = grade(score);
-    var html = "";
-    for (var i = 0; i < 20; i++) {
-      html += '<i class="' + (i < filled ? (g.warn ? "on warn" : "on") : "") + '"></i>';
-    }
-    meter.innerHTML = html;
+    var g = grade(score), filled = Math.max(0, Math.min(20, Math.round(score / 5))), html = "";
+    for (var i = 0; i < 20; i++) html += '<i class="' + (i < filled ? (g.warn ? "on warn" : "on") : "") + '"></i>';
+    $("meter").innerHTML = html;
   }
 
-  // 工资单：21.75 天 × 8 小时
-  function paySlip() {
-    var basePay = num("basePay"), allow = num("allow");
-    var ot1 = num("ot1"), ot2 = num("ot2"), ot3 = num("ot3");
-    var withhold = num("withhold"), food = num("food");
+  // ---------- 正式工口径 ----------
+  function payslip() {
+    var base = val("p-base");
+    var fixedTotal = base + val("p-lead") + val("p-general") + val("p-tech") + val("p-special") + val("p-senior");
+    var rate = base / 21.75 / 8;
+    var ot1 = val("p-ot1"), ot2 = val("p-ot2"), ot3 = val("p-ot3");
+    var pay1 = ot1 * rate * 1.5, pay2 = ot2 * rate * 2, pay3 = ot3 * rate * 3;
+    var night = val("p-night") * 12;
+    var gross = fixedTotal + night + pay1 + pay2 + pay3;
 
-    var rate = basePay / 21.75 / 8;
-    var pay1 = ot1 * rate * 1.5;
-    var pay2 = ot2 * rate * 2;
-    var pay3 = ot3 * rate * 3;
-    var otTotal = pay1 + pay2 + pay3;
-    var gross = basePay + allow + otTotal;
-    var net = gross - withhold;
+    var due = Math.max(1, val("p-duedays"));
+    var absence = val("p-absence") * fixedTotal / due;
+    var meal = val("p-meal"), dorm = val("p-dorm");
+    var deduct = absence + meal + dorm;
+    var withhold = val("p-social") + val("p-fund") + val("p-tax") + val("p-union");
+    var net = gross - deduct - withhold;
+
     var hours = 174 + ot1 + ot2 + ot3;
-    var realHourly = hours > 0 ? net / hours : 0;
-    var engel = net > 0 ? food / net * 100 : 0;
+    return {
+      base: base, fixedTotal: fixedTotal, rate: rate,
+      pay1: pay1, pay2: pay2, pay3: pay3, night: night,
+      gross: gross, absence: absence, meal: meal, dorm: dorm, deduct: deduct,
+      withhold: withhold, net: net, hours: hours,
+      ot1: ot1, ot2: ot2, ot3: ot3,
+      realHourly: hours > 0 ? net / hours : 0,
+      food: val("p-food")
+    };
+  }
+
+  function engelBand(pct) {
+    if (pct >= 59) return { text: "绝对贫困", cls: "neg" };
+    if (pct >= 50) return { text: "勉强度日", cls: "neg" };
+    if (pct >= 40) return { text: "小康水平", cls: "pos" };
+    if (pct >= 30) return { text: "富裕", cls: "pos" };
+    return { text: "最富裕", cls: "pos" };
+  }
+  // 扣款项：金额为 0 时不显示负号
+  function neg(x) { return (x > 0.004 ? "-" : "") + fmt(x, 2); }
+
+  // ---------- 小时工对比 ----------
+  function compare() {
+    var p = payslip();
+    var days = val("c-days"), rest = val("c-rest"), hpd = val("c-hpd"), legal = val("c-legal");
+    var normalOT = Math.max(0, days * (hpd - 8));
+    var restOT = rest * hpd;
+    var hours = days * hpd + rest * hpd + legal;
+
+    // 正式工在同工时结构下的实发（用同一套底薪/津贴/代扣）
+    var pay1 = normalOT * p.rate * 1.5, pay2 = restOT * p.rate * 2, pay3 = legal * p.rate * 3;
+    var night = val("p-night") * 12;
+    var gross = p.fixedTotal + night + pay1 + pay2 + pay3;
+    var due = Math.max(1, val("p-duedays"));
+    var absence = val("p-absence") * p.fixedTotal / due;
+    var net = gross - (absence + p.meal + p.dorm) - p.withhold;
+
+    var price = val("c-price");
+    var hourlyNet = price * hours;
+    var diff = hourlyNet - net;
+    var breakEven = hours > 0 ? net / hours : 0;
+
+    return {
+      days: days, rest: rest, hpd: hpd, legal: legal,
+      normalOT: normalOT, restOT: restOT, hours: hours,
+      pay1: pay1, pay2: pay2, pay3: pay3, night: night,
+      gross: gross, net: net, price: price, hourlyNet: hourlyNet,
+      diff: diff, breakEven: breakEven, realHourly: hours > 0 ? net / hours : 0
+    };
+  }
+
+  // ---------- 渲染 ----------
+  function renderScore() {
+    var p = {
+      income: val("s-income"), cost: val("s-cost"), hours: Math.max(0.5, val("s-hours")),
+      commute: val("s-commute"), days: Math.max(1, val("s-days")),
+      edu: parseInt($("s-edu").value, 10) || 0, env: parseInt($("s-env").value, 10) || 0
+    };
+    var r = jobScore(p), g = grade(r.score);
+    $("score").textContent = fmt(r.score, 2);
+    $("grade").textContent = g.text;
+    $("grade").className = "grade" + (g.warn ? " warn" : "");
+    $("hourly").textContent = fmt(r.hourly, 2);
+    $("weekly").textContent = fmt(r.weekly, 1);
+    $("tBase").textContent = fmt(r.base, 3);
+    $("tDays").textContent = fmt(r.b, 3);
+    $("tTime").textContent = fmt(r.a, 3);
+    renderMeter(r.score);
+
+    // 工时敏感度：拿工资单的真实工时与 App 默认口径对拍
+    var ps = payslip();
+    var attend = Math.max(1, val("s-attend"));
+    var realHours = ps.hours / attend;
+    var income = ps.net > 0 ? ps.net : p.income;
+    var claim = jobScore({ income: income, cost: p.cost, hours: 8, commute: p.commute, days: 22, edu: p.edu, env: p.env });
+    var real = jobScore({ income: income, cost: p.cost, hours: realHours, commute: p.commute, days: attend, edu: p.edu, env: p.env });
+    $("s-claim-hours").value = fmt(claim.score, 2);
+    $("s-real-hours").value = fmt(real.score, 2) + "（" + fmt(realHours, 2) + " h × " + attend + " 天 = " + fmt(ps.hours, 0) + " h）";
+    var gap = claim.score - real.score;
+    if (Math.abs(gap) < 0.5) {
+      $("s-gap-note").innerHTML = "两种填法只差 " + fmt(Math.abs(gap), 2) + " 分，说明你的工时确实接近 8 小时 / 22 天。";
+    } else {
+      $("s-gap-note").innerHTML = "同一笔钱（实发 " + fmt(income, 0) + " 元），按 8h/22 天填是 " + fmt(claim.score, 2) +
+        " 分，按真实工时填是 " + fmt(real.score, 2) + " 分，<b>虚高 " + fmt(gap, 2) + " 分</b>。" +
+        "原因是时间项以 10 小时为基准：超过 10 小时后转负、再乘 0.6，掉得很快。";
+    }
+  }
+
+  function renderPayslip() {
+    var p = payslip();
+    $("p-net").textContent = fmt(p.net, 2);
+    $("p-net-tag").textContent = "元";
+    $("p-net-tag").className = "grade";
+    $("p-rate").textContent = fmt(p.rate, 4);
+    $("p-hours").textContent = fmt(p.hours, 1);
+    $("p-realhourly").textContent = fmt(p.realHourly, 2);
+
+    var pct = p.net > 0 ? p.food / p.net * 100 : 0;
+    var band = engelBand(pct);
+    $("p-engel").innerHTML = fmt(pct, 1) + '%<small class="' + band.cls + '" style="margin-left:6px">' + band.text + '</small>';
 
     var rows = [
-      ["底薪", "—", basePay, ""],
-      ["津贴", "综合 + 专业 + 年资", allow, ""],
-      ["平时加班", fmt(ot1, 1) + " 时 × " + fmt(rate * 1.5, 2), pay1, "plus"],
-      ["公休加班", fmt(ot2, 1) + " 时 × " + fmt(rate * 2, 2), pay2, "plus"],
-      ["法定加班", fmt(ot3, 1) + " 时 × " + fmt(rate * 3, 2), pay3, "plus"],
-      ["代扣", "社保 / 公积金 / 个税 / 工会", -withhold, "minus"]
+      ["底薪", "加班费基数", p.base, ""],
+      ["固定薪资合计", "底薪 + 各项津贴", p.fixedTotal, ""],
+      ["平时加班", fmt(p.ot1, 1) + " h × " + fmt(p.rate * 1.5, 2), p.pay1, "plus"],
+      ["公休加班", fmt(p.ot2, 1) + " h × " + fmt(p.rate * 2, 2), p.pay2, "plus"],
+      ["法定加班", fmt(p.ot3, 1) + " h × " + fmt(p.rate * 3, 2), p.pay3, "plus"],
+      ["夜班补助", "12 元 / 天", p.night, "plus"]
     ];
-    var body = "";
+    var html = "<thead><tr><th>项目</th><th>算法</th><th>金额</th></tr></thead><tbody>";
     rows.forEach(function (r) {
-      body += "<tr><td>" + r[0] + "</td><td style=\"text-align:right;color:var(--ink-3);font-size:12.5px\">" + r[1] +
+      html += "<tr><td>" + r[0] + "</td><td style=\"text-align:right;color:var(--ink-3);font-size:12.5px\">" + r[1] +
               "</td><td class=\"num " + r[3] + "\">" + fmt(r[2], 2) + "</td></tr>";
     });
-    body += "<tr class=\"sum\"><td>实发</td><td style=\"text-align:right;color:var(--ink-3);font-size:12px\">应发 " +
-            fmt(gross, 2) + " − 代扣</td><td class=\"num\">" + fmt(net, 2) + "</td></tr>";
-    document.getElementById("payBody").innerHTML = body;
-
-    document.getElementById("realHourly").innerHTML = fmt(realHourly, 2) + '<small>元 / 时</small>';
-    document.getElementById("totalHours").innerHTML = fmt(hours, 0) + '<small>小时</small>';
-
-    var engelText, engelColor;
-    if (engel >= 59) { engelText = "绝对贫困"; engelColor = "var(--brick)"; }
-    else if (engel >= 50) { engelText = "勉强度日"; engelColor = "var(--brick)"; }
-    else if (engel >= 40) { engelText = "小康水平"; engelColor = "var(--moss)"; }
-    else if (engel >= 30) { engelText = "富裕"; engelColor = "var(--moss)"; }
-    else { engelText = "最富裕"; engelColor = "var(--moss)"; }
-    document.getElementById("engel").innerHTML = fmt(engel, 1) + '%<small style="color:' + engelColor + ';margin-left:6px">' + engelText + '</small>';
-
-    return { net: net, hours: hours };
+    html += "<tr class=\"sum\"><td>应发</td><td style=\"text-align:right;color:var(--ink-3);font-size:12px\">合计</td><td class=\"num\">" + fmt(p.gross, 2) + "</td></tr>";
+    html += "<tr><td>缺勤扣款</td><td style=\"text-align:right;color:var(--ink-3);font-size:12.5px\">固定薪资 ÷ 应出勤工时 × 缺勤时数</td><td class=\"num minus\">" + neg(p.absence) + "</td></tr>";
+    html += "<tr><td>餐费 / 住宿</td><td style=\"text-align:right;color:var(--ink-3);font-size:12.5px\">应扣款项</td><td class=\"num minus\">" + neg(p.meal + p.dorm) + "</td></tr>";
+    html += "<tr><td>代扣</td><td style=\"text-align:right;color:var(--ink-3);font-size:12.5px\">社保 + 公积金 + 个税 + 工会</td><td class=\"num minus\">" + neg(p.withhold) + "</td></tr>";
+    html += "<tr class=\"sum\"><td>实发</td><td style=\"text-align:right;color:var(--ink-3);font-size:12px\">应发 − 应扣 − 代扣</td><td class=\"num\">" + fmt(p.net, 2) + "</td></tr>";
+    html += "</tbody>";
+    $("p-table").innerHTML = html;
   }
 
-  function update() {
-    var p = {
-      income: num("income"), cost: num("cost"), hours: Math.max(0.5, num("hours")),
-      commute: num("commute"), days: Math.max(1, num("days")), edu: sel("edu"), env: sel("env")
-    };
-    var r = jobScore(p);
-    document.getElementById("score").textContent = fmt(r.score, 2);
-    var g = grade(r.score);
-    var gEl = document.getElementById("grade");
-    gEl.textContent = g.text;
-    gEl.className = "grade" + (g.warn ? " warn" : "");
-    document.getElementById("hourly").textContent = fmt(r.hourly, 2);
-    document.getElementById("weekly").textContent = fmt(r.weekly, 1);
-    document.getElementById("tBase").textContent = fmt(r.base, 3);
-    document.getElementById("tDays").textContent = fmt(r.days, 3);
-    document.getElementById("tTime").textContent = fmt(r.time, 3);
-    renderMeter(r.score);
-    paySlip();
+  function renderCompare() {
+    var c = compare(), p = payslip();
+    $("c-diff").textContent = (c.diff >= 0 ? "+" : "") + fmt(c.diff, 0);
+    $("c-diff-tag").textContent = c.diff >= 0 ? "小时工多" : "正式工多";
+    $("c-diff-tag").className = "grade" + (c.diff >= 0 ? "" : " warn");
+    $("c-net").textContent = fmt(c.net, 2);
+    $("c-hourly-net").textContent = fmt(c.hourlyNet, 2);
+    $("c-breakeven").textContent = fmt(c.breakEven, 2);
+    $("c-hours-total").textContent = fmt(c.hours, 1);
+
+    var rows = [
+      ["工作日", c.days + " 天 × " + c.hpd + " h", c.days * c.hpd, ""],
+      ["双休日出勤", c.rest + " 天 × " + c.hpd + " h", c.rest * c.hpd, ""],
+      ["法定加班", c.legal + " h", c.legal, ""]
+    ];
+    var html = "<thead><tr><th>项目</th><th>构成</th><th>小时</th></tr></thead><tbody>";
+    rows.forEach(function (r) {
+      html += "<tr><td>" + r[0] + "</td><td style=\"text-align:right;color:var(--ink-3);font-size:12.5px\">" + r[1] +
+              "</td><td class=\"num\">" + fmt(r[2], 1) + "</td></tr>";
+    });
+    html += "<tr class=\"sum\"><td>总工时</td><td></td><td class=\"num\">" + fmt(c.hours, 1) + "</td></tr>";
+    html += "<tr class=\"alt\"><td>正式工 · 加班拆分</td><td style=\"text-align:right;color:var(--ink-3);font-size:12.5px\">平时 " +
+            fmt(c.normalOT, 1) + " h ／ 公休 " + fmt(c.restOT, 1) + " h ／ 法定 " + fmt(c.legal, 1) + " h</td><td class=\"num\">—</td></tr>";
+    html += "<tr><td>正式工 · 应发</td><td style=\"text-align:right;color:var(--ink-3);font-size:12.5px\">固定 + 夜班 + 加班费</td><td class=\"num\">" + fmt(c.gross, 2) + "</td></tr>";
+    html += "<tr><td>正式工 · 实发</td><td style=\"text-align:right;color:var(--ink-3);font-size:12.5px\">扣应扣与代扣</td><td class=\"num\">" + fmt(c.net, 2) + "</td></tr>";
+    html += "<tr><td>小时工 · 应发 = 实发</td><td style=\"text-align:right;color:var(--ink-3);font-size:12.5px\">" +
+            fmt(c.price, 2) + " × " + fmt(c.hours, 1) + " h</td><td class=\"num\">" + fmt(c.hourlyNet, 2) + "</td></tr>";
+    html += "<tr class=\"sum\"><td>差价</td><td style=\"text-align:right;color:var(--ink-3);font-size:12px\">小时工 − 正式工</td><td class=\"num " +
+            (c.diff >= 0 ? "plus" : "minus") + "\">" + (c.diff >= 0 ? "+" : "") + fmt(c.diff, 2) + "</td></tr>";
+    html += "</tbody>";
+    $("c-table").innerHTML = html;
+
+    var v = "";
+    if (c.diff > 0) {
+      v = "同样 " + fmt(c.hours, 0) + " 小时，<b>小时工多拿 " + fmt(c.diff, 0) + " 元</b>。但小时工没有社保公积金，这块每月约 " +
+          fmt(val("p-social") + val("p-fund"), 0) + " 元是自己要出的，算进去后再比一次。";
+    } else if (c.diff < 0) {
+      v = "同样 " + fmt(c.hours, 0) + " 小时，<b>正式工多拿 " + fmt(-c.diff, 0) + " 元</b>，还额外有社保公积金。小时工报价要提到 <b>" +
+          fmt(c.breakEven, 2) + " 元/时</b> 才追平。";
+    } else {
+      v = "两种用工方式在这组参数下正好持平，分水岭就是 " + fmt(c.breakEven, 2) + " 元/时。";
+    }
+    if (c.rest > 0 && c.days > 0) {
+      v += "<br>顺带一提：同样是休息一天，<b>休工作日还是休双休日差别很大</b>——双休日出勤按 2 倍算，工作日只按 1.5 倍。";
+    }
+    $("c-verdict").innerHTML = v;
   }
 
-  var inputs = ["income", "cost", "hours", "commute", "days", "edu", "env",
-                "basePay", "allow", "ot1", "ot2", "ot3", "withhold", "food"];
-  inputs.forEach(function (id) {
-    var el = document.getElementById(id);
-    el.addEventListener("input", update);
-    el.addEventListener("change", update);
+  function renderAll() { renderScore(); renderPayslip(); renderCompare(); }
+
+  // ---------- 交互 ----------
+  var tabButtons = document.querySelectorAll("nav.tabs button");
+  Array.prototype.forEach.call(tabButtons, function (btn) {
+    btn.addEventListener("click", function () {
+      Array.prototype.forEach.call(tabButtons, function (b) {
+        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+      });
+      ["score", "payslip", "compare"].forEach(function (v) {
+        $("view-" + v).hidden = (v !== btn.dataset.view);
+      });
+      renderAll();
+    });
   });
 
-  document.getElementById("btnSample").addEventListener("click", function () {
-    document.getElementById("income").value = 4500;
-    document.getElementById("cost").value = 2500;
-    document.getElementById("hours").value = 8;
-    document.getElementById("commute").value = 10;
-    document.getElementById("days").value = 22;
-    document.getElementById("edu").value = "1";
-    document.getElementById("env").value = "2";
-    update();
+  $("btn-sample").addEventListener("click", function () {
+    $("s-income").value = 4500; $("s-cost").value = 2500; $("s-hours").value = 8;
+    $("s-commute").value = 10; $("s-days").value = 22; $("s-edu").value = "1"; $("s-env").value = "2";
+    renderAll();
   });
 
-  document.getElementById("btnFill").addEventListener("click", function () {
-    var s = paySlip();
-    document.getElementById("income").value = Math.round(s.net);
-    document.getElementById("hours").value = (s.hours / 26).toFixed(1);
-    document.getElementById("days").value = 26;
-    update();
+  $("btn-fill-net").addEventListener("click", function () {
+    var p = payslip();
+    var days = Math.max(1, val("s-attend"));
+    $("s-income").value = Math.round(p.net);
+    $("s-hours").value = fmt(p.hours / days, 1);
+    $("s-days").value = days;
+    renderAll();
   });
 
-  update();
+  $("c-preset").addEventListener("change", function () {
+    var v = $("c-preset").value;
+    if (v === "custom") return;
+    var parts = v.split(",");
+    $("c-days").value = parts[0];
+    $("c-rest").value = parts[1];
+    $("c-hpd").value = parts[2];
+    renderAll();
+  });
+
+  // 手动改任一项就切到自定义
+  ["c-days", "c-rest", "c-hpd"].forEach(function (id) {
+    $(id).addEventListener("input", function () { $("c-preset").value = "custom"; });
+  });
+
+  var ids = ["s-income","s-cost","s-hours","s-commute","s-days","s-edu","s-env","s-attend",
+             "p-base","p-lead","p-general","p-tech","p-special","p-senior",
+             "p-ot1","p-ot2","p-ot3","p-night","p-absence","p-duedays",
+             "p-social","p-fund","p-tax","p-union","p-meal","p-dorm","p-food",
+             "c-days","c-rest","c-hpd","c-legal","c-price"];
+  ids.forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener("input", renderAll);
+    el.addEventListener("change", renderAll);
+  });
+
+  renderAll();
 })();
 </script>
 </body>
